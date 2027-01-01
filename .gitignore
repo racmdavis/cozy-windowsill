@@ -1,0 +1,9 @@
+# only the app belongs here: not the program parts, not original pictures
+.venv/
+__pycache__/
+.DS_Store
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+.adding-*

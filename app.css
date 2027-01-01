@@ -1,0 +1,1318 @@
+/* Windowsill: cozy, readable, phone-first. */
+:root {
+  --bg: #f7efe4;
+  --wall: #efe3d2;
+  --card: #fffaf3;
+  --ink: #3a2f3f;
+  --soft-ink: #7a6b78;
+  --line: #e6d8c6;
+  --purple: #6b4fa0;
+  --purple-soft: #ece4f7;
+  --orange: #e2883c;
+  --tea: #c9773a;
+  --frog: #6fae4e;
+  --shadow: 0 6px 18px rgba(90, 60, 40, .10);
+  --radius: 20px;
+  --scene-h: 290px;
+  --baseline: 44px;          /* distance from scene bottom to where things sit on the sill */
+  --cat-w: 148px;
+  color-scheme: light;
+}
+/* (no dark theme: the room is a painting; night lives in the window) */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.4 ui-rounded, "SF Pro Rounded", -apple-system, system-ui, "Segoe UI", Roboto, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) calc(env(safe-area-inset-bottom) + 24px) env(safe-area-inset-left);
+  min-height: 100vh;
+  min-height: 100dvh;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+button, input, textarea { font: inherit; color: inherit; }
+button { touch-action: manipulation; cursor: pointer; }
+[hidden] { display: none !important; }
+h1, h2, h3, p { margin: 0; }
+
+/* ---------- header ---------- */
+.top {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 18px 6px;
+}
+.top h1 { font-size: 24px; letter-spacing: .2px; color: var(--purple); }
+.today { color: var(--soft-ink); font-size: 15px; }
+.icon-btn {
+  width: 44px; height: 44px; border-radius: 50%; border: 0;
+  background: var(--card); box-shadow: var(--shadow); display: grid; place-items: center;
+}
+.icon-btn svg { width: 22px; height: 22px; fill: var(--soft-ink); }
+
+main { padding: 0 14px; display: flex; flex-direction: column; gap: 14px; max-width: 560px; margin: 0 auto; overflow-x: clip; }
+
+/* ---------- scene ---------- */
+.scene {
+  position: relative; height: var(--scene-h);
+  border-radius: 26px; overflow: hidden;
+  background: linear-gradient(180deg, var(--wall), color-mix(in srgb, var(--wall) 80%, #b98b5e));
+  box-shadow: var(--shadow);
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+.window {
+  position: absolute; left: 22px; right: 22px; top: 16px; bottom: calc(var(--baseline) + 6px);
+  border-radius: 16px 16px 4px 4px; overflow: hidden;
+  border: 9px solid #fbf4ea; border-bottom-width: 0;
+  box-shadow: inset 0 0 0 2px rgba(120, 90, 60, .25), 0 2px 0 rgba(120, 90, 60, .15);
+}
+.sky { position: absolute; inset: 0; transition: background 2s; }
+.t-dawn .sky    { background: linear-gradient(180deg, #f6c9b4 0%, #f9dfc6 45%, #dbe4f3 100%); }
+.t-day .sky     { background: linear-gradient(180deg, #8fc6ee 0%, #bfe0f5 55%, #e8f4fb 100%); }
+.t-dusk .sky    { background: linear-gradient(180deg, #8d78c4 0%, #e59aa9 55%, #f8c58e 100%); }
+.t-evening .sky { background: linear-gradient(180deg, #2f2c63 0%, #5f4b8f 60%, #a777a6 100%); }
+.t-night .sky   { background: linear-gradient(180deg, #121530 0%, #23285a 60%, #3c3473 100%); }
+.glass { position: absolute; inset: 0; background: linear-gradient(115deg, rgba(255,255,255,.22) 0 18%, transparent 18% 30%, rgba(255,255,255,.12) 30% 34%, transparent 34%); }
+.t-evening .glass, .t-night .glass { opacity: .3; }
+.mullion { position: absolute; background: #fbf4ea; }
+.mullion.v { left: 50%; top: 0; bottom: 0; width: 7px; transform: translateX(-50%); }
+.mullion.h { top: 46%; left: 0; right: 0; height: 7px; }
+
+.sun, .moon, .stars { position: absolute; opacity: 0; transition: opacity 2s; }
+.sun { width: 46px; height: 46px; border-radius: 50%; right: 18%; top: 16%; background: radial-gradient(circle, #fff6c9 0 45%, #ffd879 46% 70%, rgba(255, 216, 121, 0) 72%); }
+.t-day .sun, .t-dawn .sun { opacity: 1; }
+.moon { width: 34px; height: 34px; border-radius: 50%; right: 20%; top: 14%; box-shadow: -9px 4px 0 0 #fdf1c4; transform: rotate(-20deg); }
+.t-night .moon, .t-evening .moon { opacity: 1; }
+.stars { inset: 0; background-image:
+  radial-gradient(1.6px 1.6px at 12% 20%, #fff, transparent), radial-gradient(1.2px 1.2px at 30% 8%, #fff, transparent),
+  radial-gradient(1.4px 1.4px at 44% 30%, #fff, transparent), radial-gradient(1.2px 1.2px at 62% 12%, #fff, transparent),
+  radial-gradient(1.6px 1.6px at 22% 62%, #fff, transparent), radial-gradient(1.2px 1.2px at 88% 40%, #fff, transparent),
+  radial-gradient(1.4px 1.4px at 70% 66%, #fff, transparent), radial-gradient(1.2px 1.2px at 8% 80%, #fff, transparent),
+  radial-gradient(1.5px 1.5px at 52% 74%, #fff, transparent); }
+.t-night .stars { opacity: .95; animation: twinkle 5s ease-in-out infinite alternate; }
+.t-evening .stars { opacity: .5; }
+@keyframes twinkle { to { opacity: .55; } }
+
+.sill {
+  position: absolute; left: 6px; right: 6px; bottom: calc(var(--baseline) - 22px); height: 36px;
+  background: url("assets/sill.webp") center / 100% 100% no-repeat;
+}
+
+.prop, .cat-wrap {
+  position: absolute; bottom: var(--baseline); border: 0; padding: 0; background: none;
+  -webkit-user-select: none; user-select: none;
+}
+.prop img { display: block; width: 100%; height: auto; pointer-events: none; }
+.plant { left: 4%; width: 124px; height: 132px; margin-bottom: -4px; }
+.plant img { position: absolute; left: 0; bottom: 0; width: 100%; transition: opacity .8s ease; transform-origin: 50% 70%; }
+.plant .droopy { opacity: 0; }
+.plant .pot { transition: none; }
+.plant.droop .perky { opacity: 0; }
+.plant.droop .droopy { opacity: 1; }
+.plant.perk .leaves { animation: perk .9s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes perk { 0% { transform: scale(1, .94); } 60% { transform: scale(1, 1.05); } 100% { transform: none; } }
+
+.mug { right: 6%; width: 86px; height: 69px; }
+.sound-btn {
+  position: absolute; right: 8px; top: 8px; width: 44px; height: 44px; border-radius: 50%; border: 0; z-index: 3;
+  background: rgba(255, 250, 243, .82); box-shadow: 0 2px 8px rgba(60, 40, 30, .15); display: grid; place-items: center;
+}
+.sound-btn svg { width: 22px; height: 22px; }
+.sound-btn .spk { fill: #7a6b78; }
+.sound-btn .on, .sound-btn .off { fill: none; stroke: #7a6b78; stroke-width: 2; stroke-linecap: round; }
+.sound-btn[aria-pressed="true"] .off, .sound-btn[aria-pressed="false"] .on { display: none; }
+.sound-btn:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.mug.clink img { animation: clink .5s ease; }
+@keyframes clink { 30% { transform: rotate(-6deg) translateY(-3px); } 70% { transform: rotate(4deg); } }
+.steam { position: absolute; left: 16%; width: 50%; bottom: 82%; height: 44px; pointer-events: none; }
+.steam i { position: absolute; bottom: 0; width: 7px; height: 26px; border-radius: 50%; border-left: 3px solid rgba(255, 255, 255, .85); opacity: 0; animation: steam 3.6s ease-in-out infinite; }
+.steam i:nth-child(1) { left: 10%; }
+.steam i:nth-child(2) { left: 45%; animation-delay: -1.2s; }
+.steam i:nth-child(3) { left: 78%; animation-delay: -2.4s; }
+@keyframes steam { 0% { transform: translateY(6px) scaleY(.6); opacity: 0; } 40% { opacity: .8; } 100% { transform: translateY(-22px) skewX(-12deg); opacity: 0; } }
+
+.cat-wrap {
+  left: 50%; width: var(--cat-w); height: calc(var(--cat-w) * 208 / 192);
+  margin-bottom: calc(var(--cat-w) * -0.03);
+  transform: translateX(-50%); transform-origin: 50% 100%;
+  transition: transform 1.2s cubic-bezier(.3, 1, .4, 1);
+}
+.cat { position: absolute; inset: 0; background-repeat: no-repeat; image-rendering: auto; }
+/* Only Grimalkin's middle is tappable, so petting her never lands on the mug (a logged cup) or the plant. */
+.cat-wrap { pointer-events: none; z-index: 2; }
+.cat-wrap .hit { position: absolute; left: 20%; right: 20%; top: 18%; bottom: 0; pointer-events: auto; }
+.scene.cozy .cat-wrap { transform: translateX(-50%) translateY(34px) scale(1.18); }
+.bubble {
+  position: absolute; left: 70%; top: 2%; padding: 4px 10px; border-radius: 14px 14px 14px 4px;
+  background: var(--card); color: var(--ink); font-size: 14px; box-shadow: var(--shadow);
+  opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; white-space: nowrap; pointer-events: none;
+}
+.bubble.show { opacity: 1; transform: none; }
+.hearts { position: absolute; inset: 0; pointer-events: none; }
+.hearts span { position: absolute; bottom: 55%; width: 16px; height: 16px; animation: heart 1.8s ease-out forwards; }
+.hearts svg { width: 100%; height: 100%; fill: #f08aa6; }
+@keyframes heart { 0% { transform: translateY(0) scale(.4); opacity: 0; } 20% { opacity: 1; } 100% { transform: translateY(-70px) scale(1); opacity: 0; } }
+
+/* ---------- cards ---------- */
+.card { background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.card h2 { font-size: 19px; }
+.note { color: var(--soft-ink); font-size: 15px; }
+.fine { color: var(--soft-ink); font-size: 13px; text-align: center; margin-top: 18px; }
+.count { font-size: 26px; font-weight: 700; color: var(--tea); }
+.count .of { font-size: 16px; font-weight: 500; color: var(--soft-ink); }
+.row { display: flex; gap: 10px; }
+.row .btn { flex: 1; min-width: 0; }
+.row .btn.minus { flex: 0 0 auto; min-width: 64px; }
+.comfort .row .btn.ghost { flex: 0 0 auto; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+
+.btn {
+  min-height: 48px; border-radius: 14px; border: 0; padding: 10px 16px; font-weight: 600;
+  background: var(--purple-soft); color: var(--purple);
+}
+.btn.main { background: var(--purple); color: #fff; }
+.btn.ghost { background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); color: var(--soft-ink); }
+.btn.danger { background: #b5536b; color: #fff; }
+.btn.small { min-height: 40px; padding: 6px 14px; font-size: 15px; }
+.btn:active { transform: scale(.97); }
+.btn:focus-visible, .icon-btn:focus-visible, .prop:focus-visible, .cat-wrap:focus-visible, .slot:focus-visible, .mood-opt:focus-visible {
+  outline: 3px solid var(--orange); outline-offset: 2px;
+}
+
+.cups { display: flex; flex-wrap: wrap; gap: 6px; }
+.cups svg { width: 30px; height: 30px; }
+.cups .empty path.body { fill: none; stroke: var(--line); stroke-width: 1.6; stroke-dasharray: 3 2.5; }
+.cups .empty path.handle { fill: none; stroke: var(--line); stroke-width: 1.6; }
+.cups .full path.body { fill: var(--tea); }
+.cups .full path.handle { fill: none; stroke: var(--tea); stroke-width: 2; }
+.cups .extra path.body { fill: var(--frog); }
+.cups .extra path.handle { stroke: var(--frog); }
+.cups .pop { animation: pop .45s cubic-bezier(.3, 1.8, .5, 1); }
+@keyframes pop { from { transform: scale(.5); } }
+
+.comfort { background: var(--purple-soft); }
+.comfort-line { font-size: 17px; }
+.tip { background: #fff3d9; color: #5b4630; flex-direction: row; align-items: center; }
+.tip p { flex: 1; font-size: 15px; }
+
+.slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.slot {
+  border: 0; border-radius: 16px; padding: 10px 4px 8px; min-height: 96px;
+  background: var(--bg); display: flex; flex-direction: column; align-items: center; gap: 4px;
+  box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.slot.now { box-shadow: inset 0 0 0 2px var(--purple); }
+.slot { position: relative; }
+.slot .slot-name { font-size: 14px; color: var(--soft-ink); }
+.slot.done { background: var(--purple-soft); }
+.slot .tick { position: absolute; top: -6px; right: -6px; box-shadow: 0 0 0 2px var(--card); width: 20px; height: 20px; border-radius: 50%; background: var(--frog); display: grid; place-items: center; }
+.slot .tick svg { width: 12px; height: 12px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.slot svg { width: 40px; height: 40px; }
+.slot .plus { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; font-size: 24px; color: var(--soft-ink); border: 1.5px dashed var(--line); }
+
+.plant-status { font-size: 16px; }
+.steps { margin: 0; font-size: 15px; color: var(--soft-ink); }
+.tips summary { color: var(--purple); font-weight: 600; }
+.tips ul { margin: 4px 0 8px; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; font-size: 15px; }
+.tips a { color: var(--purple); }
+.fine.left { text-align: left; margin-top: 4px; }
+.date-row { display: flex; align-items: center; justify-content: space-between; color: var(--soft-ink); font-size: 15px; gap: 10px; }
+.date-row input { font-size: 16px; padding: 8px 10px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); min-height: 44px; }
+
+/* ---------- sheets ---------- */
+.sheet-back {
+  position: fixed; inset: 0; z-index: 35; background: rgba(40, 25, 50, .35);
+  display: flex; align-items: flex-end; justify-content: center;
+  animation: fade .2s ease;
+}
+@keyframes fade { from { opacity: 0; } }
+.sheet {
+  width: 100%; max-width: 560px; background: var(--card); border-radius: 26px 26px 0 0;
+  padding: 18px 18px calc(env(safe-area-inset-bottom) + 18px); display: flex; flex-direction: column; gap: 12px;
+  animation: rise .25s cubic-bezier(.3, 1, .4, 1);
+}
+.sheet.tall { max-height: 92vh; max-height: 92dvh; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.sheet h3 { font-size: 17px; margin-top: 10px; }
+@keyframes rise { from { transform: translateY(40px); opacity: .4; } }
+.moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.mood-opt {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 96px; border: 0; border-radius: 16px; padding: 8px 2px;
+  background: var(--bg); box-shadow: inset 0 0 0 1.5px var(--line);
+}
+.mood-opt.on { box-shadow: inset 0 0 0 2.5px var(--purple); background: var(--purple-soft); }
+.mood-opt svg { width: 42px; height: 42px; flex: none; }
+.mood-opt .w { font-weight: 700; font-size: 16px; }
+
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; border-bottom: 1px solid var(--line); }
+.stepper { display: flex; align-items: center; gap: 10px; }
+.stepper output { min-width: 28px; text-align: center; font-weight: 700; font-size: 18px; }
+input[type="checkbox"][role="switch"] {
+  appearance: none; -webkit-appearance: none; width: 52px; height: 32px; border-radius: 16px; background: var(--line);
+  position: relative; transition: background .2s; flex: none; margin: 0;
+}
+input[type="checkbox"][role="switch"]::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.25); transition: transform .2s; }
+input[type="checkbox"][role="switch"]:checked { background: var(--frog); }
+input[type="checkbox"][role="switch"]:checked::after { transform: translateX(20px); }
+textarea { width: 100%; font-size: 16px; border-radius: 12px; border: 1.5px solid var(--line); background: var(--bg); padding: 10px; margin: 8px 0; }
+details summary { color: var(--purple); font-weight: 600; padding: 8px 0; min-height: 44px; display: flex; align-items: center; }
+.confirm { background: var(--bg); border-radius: 16px; padding: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: inset 0 0 0 1.5px var(--line); }
+
+.breathe-back { align-items: center; background: rgba(35, 25, 50, .6); }
+.breathe { display: flex; flex-direction: column; align-items: center; gap: 22px; color: #fff; }
+.breathe p { font-size: 22px; font-weight: 600; min-height: 1.4em; }
+.circle { width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, #f6c58f, #b79cf0); box-shadow: 0 0 40px rgba(183, 156, 240, .6); transform: scale(.7); }
+.circle.in { transform: scale(1.35); transition: transform 4s ease-in-out; }
+.circle.out { transform: scale(.7); transition: transform 6s ease-in-out; }
+
+/* ---------- banners + toast ---------- */
+#banners { position: sticky; top: 0; z-index: 30; }
+.banner {
+  margin: 8px 12px 0; padding: 12px 14px; border-radius: 14px; font-size: 15px;
+  background: #fde7c8; color: #5a3b14; box-shadow: var(--shadow); display: flex; gap: 10px; align-items: center;
+}
+.banner p { flex: 1; }
+.banner .btn { min-height: 40px; padding: 6px 12px; font-size: 14px; background: #5a3b14; color: #fff; }
+.toast {
+  position: fixed; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: calc(env(safe-area-inset-bottom) + 18px);
+  z-index: 40; display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 18px; border-radius: 18px;
+  background: #3a2f3f; color: #fff; box-shadow: 0 8px 24px rgba(0,0,0,.25); max-width: calc(100% - 28px); font-size: 15px;
+  animation: rise .25s ease;
+}
+.toast-undo { border: 0; background: #f3d9a4; color: #3a2f3f; font-weight: 700; border-radius: 12px; min-height: 40px; padding: 6px 14px; }
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
+.calm *, .calm *::before, .calm *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+
+@media (min-height: 760px) { :root { --scene-h: 316px; --cat-w: 156px; } }
+
+/* =====================================================================
+   Direction A: one continuous room. No cards: you tap things in the scene.
+   ===================================================================== */
+:root { --plum: #6e5480; --plum-soft: #efe4f2; --paper: #fffaf0; --wood: #d39a5d; --wood-dark: #a8703f; --sage: #dfe6d3; --sage-line: #cfd8c2; }
+body { background: #efdfc8; padding: 0; }
+main.room {
+  position: relative; display: flex; flex-direction: column; gap: 0; padding: env(safe-area-inset-top) 0 0;
+  min-height: 100vh; min-height: 100dvh; max-width: 560px; margin: 0 auto; overflow: hidden;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+}
+
+.wall-top { display: flex; align-items: center; justify-content: space-between; padding: 8px 14px 0 20px; }
+.wall-top .today { font-size: 17px; font-weight: 700; color: var(--on-wall); }
+.wall-icons { display: flex; gap: 2px; }
+.wall-top .icon-btn, .wall-top .sound-btn { position: static; background: transparent; box-shadow: none; }
+.wall-top .icon-btn svg { fill: var(--on-wall); opacity: .85; }
+.wall-top .sound-btn .spk { fill: var(--on-wall); }
+.wall-top .sound-btn .on, .wall-top .sound-btn .off { stroke: var(--on-wall); }
+
+/* the window: art frame over the app's own sky */
+.room .window {
+  position: relative; inset: auto; flex: none; z-index: 1;
+  width: min(84vw, 340px); aspect-ratio: 4 / 5; max-height: 52dvh; margin: 4px auto 0;
+  border: 0; border-radius: 10px 10px 0 0; box-shadow: none; overflow: hidden;
+}
+.room .window .sky, .room .window .glass, .room .window .stars { inset: 5% 5% 0 5%; }
+.frame {
+  position: absolute; inset: 0; pointer-events: none; z-index: 1; border-radius: 10px 10px 0 0;
+  box-shadow: inset 0 0 0 16px var(--wood), inset 0 0 0 18px rgba(110, 70, 40, .35);
+  background:
+    linear-gradient(var(--wood), var(--wood)) center / 11px 100% no-repeat,
+    linear-gradient(var(--wood), var(--wood)) 0 47% / 100% 11px no-repeat;
+}
+.frame.art { box-shadow: none; background: url("assets/window-frame.webp") center / 100% 100% no-repeat; }
+
+/* mood charms hanging in the window */
+.charm-label {
+  position: absolute; z-index: 3; left: 50%; top: 2.2%; transform: translateX(-50%) rotate(-1.5deg);
+  background: var(--paper); color: var(--plum); font-size: 12px; font-weight: 700; letter-spacing: .3px;
+  padding: 1px 9px 2px; border-radius: 3px; box-shadow: 0 1px 2px rgba(90, 60, 40, .25); white-space: nowrap;
+}
+.charms { position: absolute; z-index: 2; top: 3.5%; left: 11%; right: 11%; display: flex; justify-content: space-between; }
+.charm {
+  position: relative; width: 76px; border: 0; background: none; padding: 0; min-height: 0; box-shadow: none;
+}
+.charm .sway { display: flex; flex-direction: column; align-items: center; gap: 2px; transform-origin: 50% 0; }
+.charm .string { width: 1.5px; background: rgba(255, 248, 235, .85); box-shadow: 0 0 1px rgba(60, 40, 30, .5); }
+.charm.c-morning .string { height: 40px; }
+.charm.c-midday .string { height: 74px; }
+.charm.c-evening .string { height: 52px; }
+.charm svg, .charm .charm-img, .charm .bauble { width: 54px; height: 54px; flex: none; }
+.charm svg { background: rgba(255, 250, 240, .92); border-radius: 50%; padding: 6px; box-shadow: 0 2px 6px rgba(40, 25, 50, .25); }
+.bauble {
+  border-radius: 50%; display: block;
+  background: radial-gradient(circle at 34% 30%, rgba(255, 255, 255, .95) 0 9%, rgba(255, 255, 255, .28) 10% 58%, rgba(255, 255, 255, .14) 59%);
+  box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .8), 0 2px 6px rgba(40, 25, 50, .18);
+}
+.charm.now .sway { animation: sway 4s ease-in-out infinite; }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
+.charm:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; border-radius: 12px; }
+
+/* the sill: plant, cat, mug; cup marks on the ledge */
+.sill-row { position: relative; z-index: 3; height: 38px; margin-top: -12px; --baseline: 22px; }
+.sill-row .sill { left: -3%; right: -3%; bottom: 0; height: 42px; }
+.sill-row .plant { left: 3%; }
+.sill-row .mug { right: 5%; }
+.room.cozy .cat-wrap { transform: translateX(-50%) translateY(20px) scale(1.18); }
+.sill-row .cups {
+  position: absolute; z-index: 4; left: 50%; bottom: 1px; transform: translateX(-50%);
+  display: flex; gap: 2px; flex-wrap: nowrap; border: 0; background: none; padding: 3px 6px; border-radius: 10px;
+}
+.sill-row .cups svg, .sill-row .cups .tok { width: 19px; height: 19px; }
+.sill-row .cups .empty path.body, .sill-row .cups .empty path.handle { stroke: rgba(90, 55, 30, .45); }
+
+
+/* the wall under the sill: beadboard, with paper notes pinned only when there's something to do */
+.wall-below {
+  flex: 1; position: relative; display: flex; flex-direction: column; align-items: center; gap: 14px;
+  padding: 18px 18px calc(env(safe-area-inset-bottom) + 18px);
+  background:
+    linear-gradient(180deg, rgba(110, 70, 40, .16), transparent 14px),
+    repeating-linear-gradient(90deg, var(--sage) 0 26px, var(--sage-line) 26px 27.5px, var(--sage) 27.5px 28px);
+}
+.wall-below.art { background: linear-gradient(180deg, rgba(110, 70, 40, .16), transparent 14px), url("assets/wall-below.webp") center top / auto 100% repeat-x; }
+.paper {
+  position: relative; width: min(100%, 330px); background: var(--paper); color: var(--ink);
+  padding: 16px 16px 14px; border-radius: 2px 4px 3px 5px; display: flex; flex-direction: column; gap: 10px;
+  box-shadow: 0 1px 1px rgba(90, 60, 40, .10), 0 8px 14px -10px rgba(90, 60, 40, .45);
+  transform: rotate(-1deg);
+}
+.paper + .paper { transform: rotate(1.2deg); }
+.paper::before {
+  content: ""; position: absolute; top: -8px; left: 50%; width: 62px; height: 17px; transform: translateX(-50%) rotate(-3deg);
+  background: rgba(190, 210, 170, .85);
+}
+.paper .row { gap: 8px; }
+.paper .comfort-line { font-size: 17px; text-align: center; }
+.paper .plant-status { font-size: 16px; font-weight: 700; }
+.paper .steps { font-size: 15px; color: var(--soft-ink); }
+.cup-note { width: auto; flex-direction: row; align-items: center; gap: 14px; }
+.cup-note .count { font-size: 22px; }
+.chip {
+  min-height: 44px; padding: 8px 16px; border: 0; border-radius: 999px; font-weight: 700; font-size: 16px;
+  background: var(--plum-soft); color: var(--plum); flex: 1;
+}
+.chip.main { background: var(--plum); color: #fff; }
+.chip.ghost { background: transparent; box-shadow: inset 0 0 0 1.5px rgba(110, 84, 128, .35); }
+.chip.minus { flex: 0 0 auto; min-width: 52px; }
+.chip:active { transform: scale(.97); }
+.more { display: flex; flex-direction: column; gap: 4px; }
+.paper .date-row input { background: #fbf4e8; }
+.paper .tips summary { color: var(--plum); }
+
+/* mood picker: a paper strip of charms */
+.sheet { background: var(--paper); }
+.mood-opt { background: transparent; box-shadow: none; min-height: 0; padding: 6px 0; }
+.mood-opt.on { background: var(--plum-soft); box-shadow: inset 0 0 0 2px var(--plum); }
+.mood-opt svg, .mood-opt .charm-img { width: 50px; height: 50px; }
+.toast { background: #4e3d5b; }
+
+/* the room, step 2 */
+.slot.charm, .slot.charm.done, .slot.charm.now { background: none; box-shadow: none; border-radius: 0; min-height: 0; padding: 0; }
+.room .window .moon { top: 52%; right: 14%; }
+.sill-row .cups { gap: 3px; padding: 2px 8px; bottom: 2px; }
+.sill-row .cups svg, .sill-row .cups .tok { width: 22px; height: 22px; filter: drop-shadow(0 1px 0 rgba(255, 240, 215, .7)); }
+.sill-row .cups .full path.body { fill: #b8642c; }
+.sill-row .cups .full path.handle { stroke: #b8642c; }
+.sill-row .cups .empty path.body { fill: rgba(255, 245, 228, .55); stroke: rgba(110, 66, 34, .55); stroke-dasharray: none; }
+.sill-row .cups .empty path.handle { stroke: rgba(110, 66, 34, .55); }
+.room .window { width: min(88vw, 360px); }
+
+/* painted art */
+.wall-top .icon-btn img, .wall-top .sound-btn img { width: 30px; height: 30px; display: block; }
+.wall-top .sound-btn img { width: 32px; height: 32px; }
+.wall-top .sound-btn[aria-pressed="true"] img.off, .wall-top .sound-btn[aria-pressed="false"] img.on { display: none; }
+.room .window .sky, .room .window .glass, .room .window .stars { inset: 2.5% 2.5% 0 2.5%; }
+.charm .charm-img { width: 60px; height: 60px; margin-top: -6px; filter: drop-shadow(0 2px 3px rgba(40, 25, 50, .3)); }
+.charm:not(.done) .charm-img { filter: drop-shadow(0 0 3px rgba(255, 255, 255, .9)) drop-shadow(0 1px 2px rgba(40, 25, 50, .25)); }
+.mood-opt .charm-img { width: 54px; height: 54px; }
+.sill-row .cups .tok { width: 24px; height: 24px; filter: drop-shadow(0 1px 1px rgba(80, 45, 20, .35)); }
+.paper {
+  background: none; box-shadow: none; border: 22px solid transparent; padding: 0 2px;
+  border-image: var(--note-paper) 95 fill / 22px / 0 stretch;
+  filter: drop-shadow(0 4px 6px rgba(80, 50, 25, .28));
+}
+.paper::before { display: none; }
+.paper .row { margin-top: 2px; }
+
+/* the room, step 4 */
+.paper {
+  background: none; box-shadow: none; border-style: solid; border-color: transparent;
+  border-width: 38px 30px 30px 30px; padding: 0 4px;
+  border-image: var(--note-paper) 175 110 110 110 fill / 38px 30px 30px 30px stretch;   /* the top slice holds the whole tape, so it never reaches the first line */
+  filter: drop-shadow(0 4px 6px rgba(80, 50, 25, .28));
+}
+.room .window { max-height: min(52dvh, calc(100dvh - 370px)); }
+
+/* the room, step 5 */
+/* charm labels: small paper tags with dark ink, always the time of day */
+.charm .sway { position: relative; }
+.charm-plus {
+  position: absolute; left: 50%; top: calc(var(--str, 40px) + 22px); transform: translateX(-50%);
+  font-size: 22px; font-weight: 700; color: #694f73; line-height: 1; pointer-events: none;
+}
+.charm.c-morning { --str: 40px; }
+.charm.c-midday { --str: 74px; }
+.charm.c-evening { --str: 52px; }
+.window.t-evening .charm-plus, .window.t-night .charm-plus { color: rgba(255, 245, 230, .85); }
+/* the picker leaves the room lit */
+/* cups hang on a little rack under the sill, clear of Grimalkin */
+.sill-row .cups { left: auto; right: 10px; transform: none; bottom: -40px; min-height: 44px; align-items: center; padding: 6px 8px; z-index: 4; max-width: calc(100% - 20px); }
+.sill-row .cups .tok { flex: 0 1 24px; min-width: 0; object-fit: contain; }   /* a big goal: smaller cups, all on the screen */
+.wall-below { padding-top: 46px; }
+/* plant tag: a bit bigger so "check soil" / "soil Tue 22" fit */
+/* painted-paper chips instead of app pills; both plant choices weigh the same */
+.chip {
+  background: #f8eedc; color: var(--plum); border-radius: 12px 15px 11px 14px;
+  box-shadow: inset 0 0 0 1.5px rgba(110, 84, 128, .45), 0 1px 0 rgba(90, 60, 40, .2);
+}
+.chip.main { background: #f8eedc; color: var(--plum); }
+.chip.ghost { background: #fbf5ea; box-shadow: inset 0 0 0 1.5px rgba(110, 84, 128, .3); }
+.paper .date-row input { border: 0; border-bottom: 1.5px dashed rgba(110, 84, 128, .45); border-radius: 0; background: transparent; padding: 6px 2px; }
+/* toast: a paper slip, not a dark app banner */
+.toast {
+  background: var(--paper); color: var(--ink); border-radius: 4px 6px 5px 7px;
+  box-shadow: 0 6px 14px -6px rgba(60, 35, 20, .45), inset 0 0 0 1px rgba(110, 84, 128, .15);
+}
+.toast-undo { background: #f8eedc; color: var(--plum); box-shadow: inset 0 0 0 1.5px rgba(110, 84, 128, .45); }
+
+/* ---------- Windowsill 1.1: parchment cards at the bottom, pale labels ---------- */
+/* labels whisper: pale parchment, soft ink */
+.charm-label {
+  background: rgba(250, 241, 224, .62); color: rgba(98, 76, 92, .78); font-weight: 600;
+  box-shadow: none; text-shadow: none;
+}
+.charm-label { font-size: 11.5px; letter-spacing: .4px; }
+.window.t-evening .charm-label, .window.t-night .charm-label { background: rgba(250, 241, 224, .5); color: rgba(70, 52, 66, .8); }
+/* charms: no words; the one just filled drops in */
+.charm .sway { gap: 0; }
+.charm.just .charm-img { animation: charm-in .8s cubic-bezier(.3, 1.5, .5, 1) both; transform-origin: 50% 0; }
+@keyframes charm-in { 0% { opacity: 0; transform: translateY(-14px) scale(.55); } 100% { opacity: 1; transform: none; } }
+
+/* one card at a time; it slides up when it comes, slips down when it goes */
+#notes > .paper { width: min(100%, 340px); }
+#notes > .paper:focus { outline: none; }
+#notes > .paper:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+#notes > .paper.arrive { animation: card-up .45s cubic-bezier(.2, .9, .3, 1.15) both; }
+@keyframes card-up { 0% { opacity: 0; transform: translateY(40px) rotate(-1deg); } 100% { opacity: 1; transform: rotate(-1deg); } }
+#notes > .paper.leaving {
+  position: absolute; margin: 0; pointer-events: none; z-index: 1;
+  animation: card-down .55s ease-in both;
+}
+@keyframes card-down { 0% { opacity: 1; transform: rotate(-1deg); } 100% { opacity: 0; transform: translateY(46px) rotate(2deg); } }
+/* a corner of the next card peeks out from underneath */
+.peek {
+  position: absolute; pointer-events: none; transform: translate(7px, 7px) rotate(2.4deg); opacity: .85;
+  border-style: solid; border-color: transparent; border-width: 38px 30px 30px 30px;
+  border-image: var(--note-paper) 175 110 110 110 fill / 38px 30px 30px 30px stretch;
+  filter: drop-shadow(0 3px 4px rgba(80, 50, 25, .22)) brightness(.97);
+}
+.note-x {
+  position: absolute; top: -36px; right: -24px; width: 44px; height: 44px; border: 0; background: none; padding: 0;
+  font-size: 24px; line-height: 1; color: rgba(98, 76, 92, .82); z-index: 2;   /* dark enough to see easily */
+}
+.note-title { font-size: 17px; font-weight: 700; color: var(--plum); text-align: center; margin: -4px 26px 0; }
+.mood-note { gap: 6px; }
+.mood-note .moods { display: grid; grid-template-columns: repeat(5, 1fr); gap: 2px; }
+.mood-note .mood-opt {
+  display: flex; flex-direction: column; align-items: center; gap: 0; border: 0; background: none; box-shadow: none;
+  min-height: 44px; padding: 4px 0; border-radius: 12px; color: var(--ink);
+}
+.mood-note .mood-opt .charm-img { width: 50px; height: 50px; }
+.mood-note .mood-opt .w { font-size: 14px; font-weight: 700; }
+.mood-note .mood-opt.on { background: rgba(110, 84, 128, .12); box-shadow: inset 0 0 0 1.5px rgba(110, 84, 128, .45); }
+.mood-note .clear { flex: none; align-self: center; min-height: 40px; padding: 4px 18px; font-size: 15px; }
+.cup-note { padding-right: 18px; }
+.note-title { margin: -4px 0 0; font-size: 16.5px; }
+.peek { transform: translate(10px, 9px) rotate(3deg); filter: drop-shadow(0 3px 4px rgba(80, 50, 25, .25)) brightness(.95); }
+/* the undo note drops from the top, so it never covers a card's buttons */
+.toast { bottom: auto; animation: toast-in .25s ease; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+
+/* ---------- the room's light ---------- */
+/* The time of day and the latest check-in (1 to 5) set the light INSIDE the room, never the sky. Each line is one light; change a line to
+   change it. Two lamps' worth of colour lie over everything: --…-near around the familiar, --…-far in the corners (see-through = as painted).
+   --beam daylight on the wall   --sun sunshine on the sill and the floor   --glow the lamp by the familiar   --rich how strong the wood's colour is
+   --lit how bright the things on the sill are   --on-wall the date and the icons.   Never gloomy: even a 1 has its warm spot. */
+@property --t-near { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --t-far { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --m-near { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --m-far { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --beam { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --sun { syntax: "<color>"; inherits: true; initial-value: transparent; }
+@property --glow { syntax: "<color>"; inherits: true; initial-value: transparent; }
+.room {
+  --t-near: transparent; --t-far: transparent; --m-near: transparent; --m-far: transparent; --beam: transparent; --sun: transparent; --glow: transparent;
+  --rich: 1; --lit: 1; --on-wall: #6e5480; --at: 50%;
+  transition: --t-near 1.8s, --t-far 1.8s, --m-near 1.8s, --m-far 1.8s, --beam 1.8s, --sun 1.8s, --glow 1.8s;
+}
+/* the time */
+.room[data-time="dusk"]    { --t-near: rgba(255, 238, 222, .50); --t-far: rgba(238, 206, 214, .55); --on-wall: #573f69; }
+.room[data-time="evening"] { --t-near: rgba(255, 228, 196, .75); --t-far: rgba(190, 166, 208, .75); --lit: .97; --on-wall: #432d50; }
+.room[data-time="night"]   { --t-near: rgba(255, 214, 160, .85); --t-far: rgba(107, 92, 140, .92); --lit: .93; --on-wall: #fbeedd; }
+/* the check-in */
+.room[data-mood="5"] { --beam: rgba(255, 229, 162, .56); --sun: rgba(255, 237, 178, .84); --rich: 1.06; }
+.room[data-mood="4"] { --beam: rgba(255, 233, 180, .40); }
+.room[data-mood="3"] { --rich: .82; }
+.room[data-mood="2"] { --m-near: rgba(255, 234, 205, .70); --m-far: rgba(249, 217, 196, .75); --glow: rgba(255, 208, 150, .34); --rich: .94; --on-wall: #553c69; }
+.room[data-mood="1"] { --m-near: rgba(255, 216, 158, .75); --m-far: rgba(208, 181, 196, .84); --glow: rgba(255, 196, 124, .62); --rich: 1; --on-wall: #38243f; }
+/* no sunshine to add once the sun is down: a good day is a more golden lamp then */
+.room:is([data-time="dusk"], [data-time="evening"], [data-time="night"])[data-mood="4"] { --beam: transparent; --glow: rgba(255, 208, 130, .36); }
+.room:is([data-time="dusk"], [data-time="evening"], [data-time="night"])[data-mood="5"] { --beam: transparent; --sun: transparent; --glow: rgba(255, 205, 118, .72); }
+.room:is([data-weather="clouds"], [data-weather="rain"], [data-weather="fog"])[data-mood="5"] { --sun: transparent; }   /* a grey sky: a bright room, no sunshine */
+.room[data-time="evening"]:is([data-mood="1"], [data-mood="2"]) { --m-far: rgba(228, 206, 212, .75); --on-wall: #38243f; }
+.room[data-time="night"]:is([data-mood="1"], [data-mood="2"]) { --glow: rgba(255, 204, 138, .40); --on-wall: #fbeedd; }
+.room.no-plant { --at: 42%; }   /* the lamp follows the familiar */
+.room.no-mug.no-plant { --at: 56%; }
+
+.wall-icons img { transition: filter 1.8s; }
+.room:is([data-time="evening"], [data-mood="1"]) .wall-icons img { filter: brightness(.68); }   /* the painted icons: darker on a dim wall, light on a dark one */
+.room[data-time="night"] .wall-icons.wall-icons img { filter: brightness(2.1) saturate(.55); }
+
+/* where it falls: the wall, the frame and the sill (inside their painted shapes), the wall below with the floor */
+.room {
+  background:
+    radial-gradient(90% 52% at var(--at) 58%, var(--m-near), var(--m-far)),
+    radial-gradient(90% 52% at var(--at) 58%, var(--t-near), var(--t-far)),
+    radial-gradient(90% 60% at 72% 16%, var(--beam), transparent 78%),
+    radial-gradient(130% 55% at 50% 28%, #fcf3e6 0%, #f3e4cf 55%, #e9d4b8 100%);
+  background-blend-mode: multiply, multiply, normal, normal;
+}
+.wall-top { position: relative; z-index: 1; }
+.wall-below { z-index: 1; }
+#notes > .paper, #notes > .peek { z-index: 1; }
+.wall-below::before, .wall-below::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.wall-below::before { background: radial-gradient(78% 88% at var(--at) 0%, var(--glow), transparent), linear-gradient(180deg, var(--beam), transparent 90%); }
+.wall-below::after {
+  background:
+    radial-gradient(80% 72% at var(--at) 0%, var(--m-near), var(--m-far)),
+    radial-gradient(80% 72% at var(--at) 0%, var(--t-near), var(--t-far));
+  background-blend-mode: multiply; mix-blend-mode: multiply;
+}
+.room .frame.art {
+  background:
+    radial-gradient(95% 78% at var(--at) 100%, var(--m-near), var(--m-far)),
+    radial-gradient(95% 78% at var(--at) 100%, var(--t-near), var(--t-far)),
+    url("assets/window-frame.webp") center / 100% 100% no-repeat;
+  background-blend-mode: multiply; -webkit-mask: url("assets/window-frame.webp") center / 100% 100% no-repeat; mask: url("assets/window-frame.webp") center / 100% 100% no-repeat;
+}
+.room .sill {
+  background:
+    radial-gradient(52% 180% at var(--at) 20%, var(--m-near), var(--m-far)),
+    radial-gradient(52% 180% at var(--at) 20%, var(--t-near), var(--t-far)),
+    url("assets/sill.webp") center / 100% 100% no-repeat;
+  background-blend-mode: multiply; -webkit-mask: url("assets/sill.webp") center / 100% 100% no-repeat; mask: url("assets/sill.webp") center / 100% 100% no-repeat;
+}
+.room .frame.art, .room .sill { filter: saturate(var(--rich)); transition: filter 1.8s ease; }
+/* sunshine: two bars of it on the sill, the window's four panes on the floor */
+.room .sill::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    radial-gradient(46% 190% at var(--at) 20%, var(--glow), transparent),
+    linear-gradient(112deg, transparent 12%, var(--sun) 19% 37%, transparent 44% 52%, var(--sun) 59% 78%, transparent 86%);
+}
+.wall-fill::after {
+  content: ""; position: absolute; left: 50%; bottom: 5px; width: 230px; height: calc(var(--floor-h) * .80); transform: translateX(-62%) skewX(-34deg); filter: blur(2.5px); opacity: .62;
+  background:
+    linear-gradient(var(--sun), var(--sun)) 0 0 / 48% 46% no-repeat, linear-gradient(var(--sun), var(--sun)) 100% 0 / 48% 46% no-repeat,
+    linear-gradient(var(--sun), var(--sun)) 0 100% / 48% 46% no-repeat, linear-gradient(var(--sun), var(--sun)) 100% 100% / 48% 46% no-repeat;
+}
+/* the three of them on the sill, and the ones on the swing (a little further from the lamp) */
+.sill-row .plant img, .sill-row .mug img, .cat, .swing img { filter: brightness(var(--lit)); transition: filter 1.8s ease; }
+.room .window { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.mood-note .row-end { display: flex; justify-content: center; }
+/* the plant's card, compact so it fits a small iPhone with the date row */
+.plant-note { gap: 6px; }
+.plant-note .plant-status { font-size: 15px; line-height: 1.3; padding-right: 10px; }
+.plant-note .steps { font-size: 14px; line-height: 1.3; }
+.plant-note .more { gap: 2px; }
+.more-row { display: flex; align-items: center; gap: 8px; }
+.more-row .date-row { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 14px; color: var(--soft-ink); margin: 0; }
+.more-row .date-row input { font-size: 15px; min-height: 40px; max-width: 150px; }
+.tips-btn { flex: none; border: 0; background: none; color: var(--plum); font-weight: 700; font-size: 15px; min-height: 44px; min-width: 44px; padding: 0 4px; text-decoration: underline dotted; text-underline-offset: 3px; }
+.plant-note .tips ul { margin: 2px 0 4px 18px; font-size: 14px; line-height: 1.35; }
+.wall-below { padding-top: 38px; }
+@media (max-height: 700px) {
+  #notes > .paper, .peek { border-width: 32px 26px 24px 26px; border-image-width: 32px 26px 24px 26px; }
+  .note-x { top: -32px; right: -22px; }
+  .wall-below { padding-bottom: calc(env(safe-area-inset-bottom) + 8px); }
+}
+/* after a screen review */
+/* empty charms: a little frosted glass so the "+" reads even over the window frame */
+.charm-plus::before {
+  content: ""; position: absolute; left: 50%; top: 50%; width: 30px; height: 30px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: rgba(255, 252, 245, .6); z-index: -1;
+}
+.window.t-evening .charm-plus::before, .window.t-night .charm-plus::before { background: rgba(255, 252, 245, .16); }
+@media (max-height: 700px) { .charm.c-midday .string { height: 50px; } .charm.c-midday { --str: 50px; } }
+/* the cup count gives a little hop when a cup is added */
+#cup-count { display: inline-block; }
+#cup-count.bump { animation: bump .45s cubic-bezier(.3, 1.6, .5, 1); }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+/* the undo note: a small slip taped to the top of the window's frame. Clear of the date and the three buttons, and below the iPhone's own fade at the top */
+.toast { left: 0; right: 0; margin: 0 auto; width: max-content; max-width: calc(100% - 44px); top: calc(env(safe-area-inset-top) + 51px); padding: 9px 9px 7px 17px; gap: 12px;
+  border-radius: 3px 7px 4px 8px / 7px 4px 8px 3px; background: linear-gradient(178deg, #fdf3dc, #f8e8c8); box-shadow: 0 5px 10px -4px rgba(70, 40, 20, .5), inset 0 0 0 1px rgba(150, 105, 60, .22); }
+.toast::before { content: ""; position: absolute; left: calc(50% - 21px); top: -9px; width: 42px; height: 16px; background: var(--note-paper) -165px -29px / 370px auto no-repeat; rotate: -2deg;
+  clip-path: polygon(0 0, 100% 0, 95% 25%, 100% 50%, 95% 75%, 100% 100%, 0 100%, 5% 75%, 0 50%, 5% 25%); }
+body[data-tape="none"] .toast::before { display: none; }
+.toast-undo { background: rgba(255, 252, 245, .6); min-height: 44px; margin: -3px 0; border-radius: 14px; box-shadow: inset 0 0 0 1.5px rgba(110, 84, 128, .3); }
+@media (max-height: 700px) { .toast { top: calc(env(safe-area-inset-top) + 45px); padding: 6px 7px 5px 15px; } }
+.plant-note .steps, .plant-note .tips, .more-row .date-row { color: #5a4650; }
+.peek { transform: translate(12px, 10px) rotate(3.5deg); filter: drop-shadow(0 3px 4px rgba(80, 50, 25, .25)) brightness(.93); }
+
+/* after the fourth code check */
+.more-row .date-row input { font-size: 16px; }   /* iOS zooms into anything smaller */
+
+/* ---------- after the sixth code check: safety copies as a dated list ---------- */
+.safety-list { list-style: none; margin: 6px 0 0; padding: 0; }
+.safety-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 6px 0; border-top: 1px solid rgba(90, 60, 40, .15); }
+.safety-list .safety-when { flex: 1 1 100%; color: var(--ink); font-size: 15px; }
+
+/* =====================================================================
+   1.2: design touches
+   ===================================================================== */
+
+/* ---- 4. less empty wall: the window may be a little taller, and a chair rail, a floor and a small rug fill the space
+   under the cups (no words). All decoration: no taps land on it (a tap on the wall still closes a tapped-open card). ---- */
+.room .window { max-height: min(56dvh, calc(100dvh - 346px)); }
+/* a phone held sideways: the room keeps its shape and the page scrolls (it used to squeeze the window flat) */
+@media (orientation: landscape) and (max-height: 560px) { .room .window { max-height: 320px; } }
+/* the plaster band stays short (cups + a little air) on every phone; beadboard and floor take the rest.
+   The wall art is drawn 210px tall (its seam at 40% = 84px), once from the top and once from the bottom. */
+.wall-below.art {
+  background:
+    linear-gradient(180deg, rgba(110, 70, 40, .16), transparent 14px),
+    url("assets/wall-below.webp") center top / auto 210px repeat-x,
+    url("assets/wall-below.webp") center bottom / auto 210px repeat-x,
+    #a9bb88;
+}
+.wall-fill { position: absolute; inset: 0; z-index: 0; pointer-events: none; --floor-h: clamp(54px, calc(100% - 206px), 150px); }
+.wall-fill .rail {   /* wood trim on the seam between the plaster and the beadboard */
+  position: absolute; left: 0; right: 0; top: 79px; height: 10px;
+  background: url("assets/sill.webp") center / 140% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px rgba(90, 55, 30, .25));
+}
+.wall-fill .floor {   /* a painted baseboard and soft honey floorboards */
+  position: absolute; left: 0; right: 0; bottom: 0; height: var(--floor-h);
+  background:
+    linear-gradient(180deg, rgba(80, 44, 20, .34), rgba(80, 44, 20, .08) 26%, rgba(80, 44, 20, 0) 50%),
+    repeating-linear-gradient(180deg, rgba(255, 232, 196, .22) 0 1px, transparent 1px 19px, rgba(96, 56, 26, .22) 19px 20px),
+    linear-gradient(180deg, #c48f5c, #d6a571);
+}
+.wall-fill .floor::before {   /* baseboard */
+  content: ""; position: absolute; left: 0; right: 0; top: -14px; height: 15px;
+  background: linear-gradient(180deg, #fbf2e2 0, #f1e1c6 55%, #dcc4a0 100%);
+  box-shadow: 0 -1px 0 rgba(110, 72, 40, .20), 0 1px 0 rgba(90, 55, 30, .30);
+}
+.wall-fill .rug {   /* a small oval rug: sage edge, cream, dusty rose middle */
+  position: absolute; left: 50%; bottom: calc(var(--floor-h) * .16); transform: translateX(-50%);
+  width: min(62%, 250px); height: calc(var(--floor-h) * .56); border-radius: 50%;
+  background:
+    radial-gradient(closest-side, transparent 62%, rgba(255, 244, 228, .55) 63% 66%, transparent 67%),
+    radial-gradient(closest-side, #e7b9b5 0 70%, #f4e6cf 71% 82%, #a8bb8c 83% 100%);
+  box-shadow: 0 3px 4px -1px rgba(70, 38, 18, .35);
+}
+
+/* ---- 3. Settings in parchment, like the cards: torn-paper sheet, painted-paper buttons, plum ink ---- */
+#settings-sheet { background: rgba(70, 45, 30, .32); }
+#settings-sheet .sheet {
+  background: none; border-radius: 0;
+  border-style: solid; border-color: transparent; border-width: 40px 14px 0 14px;   /* the top slice holds the whole tape */
+  border-image: var(--note-paper) 175 110 110 110 fill / 40px 14px 0 14px stretch;
+  padding: 0 10px calc(env(safe-area-inset-bottom) + 18px);
+  filter: drop-shadow(0 -3px 8px rgba(70, 40, 20, .28));
+  color: var(--ink);
+}
+#settings-sheet h2, #settings-sheet h3 { color: var(--plum); }
+#settings-sheet h2 { font-size: 20px; }
+#settings-sheet .note { color: #5a4650; }
+#settings-sheet .fine { color: #6f5a66; }
+#settings-sheet .setting { border-bottom: 1px solid rgba(90, 60, 40, .16); }
+#settings-sheet .btn {
+  background: #f8eedc; color: var(--plum); font-weight: 700;
+  border-radius: 12px 15px 11px 14px;
+  box-shadow: inset 0 0 0 1.5px rgba(110, 84, 128, .45), 0 1px 0 rgba(90, 60, 40, .2);
+}
+#settings-sheet .btn.main { box-shadow: inset 0 0 0 2px rgba(110, 84, 128, .7), 0 1px 0 rgba(90, 60, 40, .25); }
+#settings-sheet .btn.ghost { background: #fbf5ea; color: #6a5464; box-shadow: inset 0 0 0 1.5px rgba(110, 84, 128, .3); }
+#settings-sheet .btn.danger { background: #f6e2da; color: #8a3448; box-shadow: inset 0 0 0 1.5px rgba(138, 52, 72, .5), 0 1px 0 rgba(90, 60, 40, .2); }
+#settings-sheet .stepper .btn { min-width: 44px; padding: 6px 0; font-size: 18px; }
+#settings-sheet input[type="checkbox"][role="switch"] { background: rgba(110, 84, 128, .22); }
+#settings-sheet input[type="checkbox"][role="switch"]:checked { background: var(--frog); }
+#settings-sheet details summary { color: var(--plum); font-weight: 700; }
+#settings-sheet textarea { background: rgba(255, 251, 243, .8); border: 1.5px dashed rgba(110, 84, 128, .4); }
+#settings-sheet .confirm { background: rgba(255, 250, 240, .7); border-radius: 6px 9px 7px 10px; box-shadow: inset 0 0 0 1.5px rgba(110, 84, 128, .3); }
+#settings-sheet .safety-list li { border-top-color: rgba(90, 60, 40, .16); }
+
+/* ---- 2. the plant's card: "Watered today ✓" stands alone ---- */
+.plant-note .row[hidden] { display: none !important; }
+
+/* ---- 1.2, after a screen review ---- */
+/* Settings: "Settings" + Done stay at the top while the paper scrolls (a soft parchment fade, no hard band) */
+#settings-sheet .card-head {
+  position: sticky; top: 0; z-index: 3; margin: 0 -10px; padding: 2px 10px 14px;
+  background: linear-gradient(180deg, rgb(251, 224, 176) 0, rgb(251, 227, 181) 82%, rgba(251, 228, 184, 0) 100%);
+}
+#settings-sheet .btn.danger { background: #efcdc6; color: #842f43; box-shadow: inset 0 0 0 1.5px rgba(132, 47, 67, .55), 0 1px 0 rgba(90, 60, 40, .2); }
+#settings-sheet input[type="checkbox"][role="switch"]:checked { background: #86a366; }   /* sage, like the beadboard */
+/* floor: the sill's painted wood grain, faintly, over the boards */
+.wall-fill .floor::after {
+  content: ""; position: absolute; inset: 0; opacity: .32; mix-blend-mode: multiply;
+  background: url("assets/sill.webp") center top / 160% 20px repeat-y;
+}
+/* rug: soft woven edges and faint braid rings instead of a crisp CSS oval */
+.wall-fill .rug {
+  background:
+    repeating-radial-gradient(closest-side, rgba(255, 250, 240, .14) 0 1px, transparent 1px 4px),
+    radial-gradient(closest-side, transparent 62%, rgba(255, 244, 228, .55) 63% 66%, transparent 67%),
+    radial-gradient(closest-side, #e7b9b5 0 70%, #f4e6cf 71% 82%, #a8bb8c 83% 100%);
+  filter: url("#rug-weave");
+}
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+/* the tape on a card no longer touches its first line */
+#notes .note-title, #notes .comfort-line { position: relative; top: 3px; }
+#settings-sheet #erase-btn { color: #842f43; box-shadow: inset 0 0 0 1.5px rgba(132, 47, 67, .38); }   /* still low-key, but reads as the erase */
+
+/* ---------- 1.3: painted sun, a calmer plant card ---------- */
+/* the sun outside: a soft painted sun (no hard ring); a little bigger box because its glow is part of the art */
+.sun { width: 68px; height: 68px; border-radius: 0; background: url("assets/sky-sun.webp") center / contain no-repeat; }
+/* by day it stands in the open pane on the right, under the last charm and above the swing (small phones: beside the charm);
+   when it rises, low in the open pane on the left. The clouds pass in front of it, and it shines through them a little (.shine) */
+.room .window .sun { width: 94px; height: 94px; right: auto; left: calc(84% - 47px); top: calc(36% - 47px); filter: saturate(.92); }
+@media (max-height: 700px) { .room .window .sun { width: 68px; height: 68px; left: calc(89% - 34px); top: calc(35.5% - 34px); } }
+.room .window .sun.shine { filter: saturate(.92) opacity(.55); }   /* it shines through the cloud that passes in front of it */
+.room .window.t-dawn .sun { width: 74px; height: 74px; left: calc(31% - 37px); top: calc(60.5% - 37px); }
+
+/* the plant's card: one short line, the buttons, then (when the plant itself was tapped) a quiet last line + Tips */
+.plant-note .plant-status { position: relative; top: 3px; margin-bottom: 4px; }   /* clear of the tape */
+.plant-note .more-row { min-height: 44px; }
+.plant-note .tips-btn { margin-left: auto; }   /* Tips stays at the right, even when it's alone */
+.last-drink, .next-check { font-size: 15px; color: #5a4650; }
+.next-check { position: relative; display: inline-flex; align-items: center; gap: 5px; min-height: 44px; white-space: nowrap; }
+.next-check .nc-date { color: var(--plum); font-weight: 700; text-decoration: underline dotted; text-underline-offset: 3px; }
+/* the phone's own date picker sits invisibly over the words: tap "Thu, Dec 24" to change it (no box, no empty field) */
+.next-check input[type="date"] {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; opacity: 0;
+  font-size: 16px; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer;
+}
+.next-check[hidden], .last-drink[hidden] { display: none !important; }
+@media (max-height: 700px) { .plant-note { gap: 4px; } .plant-note .plant-status { margin-bottom: 0; } }   /* SE: the due card with its last line still fits */
+
+/* ---------- 1.3.1 ---------- */
+/* a tall wall (Tips open) shows beadboard all the way down, not a plain sage band: the wall art once at the top,
+   then a seamless beadboard tile cut from the same art (same 420 px width, centred, so the boards line up) */
+.wall-below.art {
+  background:
+    linear-gradient(180deg, rgba(110, 70, 40, .16), transparent 14px),
+    url("assets/wall-below.webp") center top / auto 210px repeat-x,
+    url("assets/wall-beadboard.webp") center top / 420px 87.5px repeat,
+    #a9bb88;
+}
+
+/* ---------- 1.4: long-press the mug for the mug choices ---------- */
+#mug-btn, #mug-btn img, .mug-opt, .mug-opt img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+#mug-btn { touch-action: manipulation; }
+#mug-btn.lifted img { transform: translateY(-5px) scale(1.04); transition: transform .16s ease; }
+.mug-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 6px; padding-top: 2px; }
+.mug-opt {
+  background: none; border: 0; padding: 2px; border-radius: 14px; min-height: 48px;
+  display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent;
+}
+.mug-opt img { width: 56px; aspect-ratio: 360 / 286; height: auto; display: block; pointer-events: none; }
+.mug-opt.on { background: rgba(239, 228, 242, .75); box-shadow: inset 0 0 0 2px var(--plum); }
+.mug-opt:active { transform: scale(.94); }
+@media (max-height: 700px) { .mug-opt img { width: 52px; } .mug-opt { min-height: 46px; } }
+
+/* ---------- 1.5: real weather in the window, labels, trends ---------- */
+/* Weather only ever changes the SKY (the mood sets the light inside the room). Classes on .window:
+   t-<dawn|day|dusk|evening|night> from the real sunrise/sunset, w-<clear|partly|clouds|fog|rain> from Open-Meteo.
+   No w- class = the painted sky (weather off, or nothing recent). The sky pieces are painted. */
+.t-day.w-clouds .sky   { background: linear-gradient(180deg, #9fb1c4 0%, #c3cedb 55%, #e1e6ec 100%); }
+.t-day.w-rain .sky     { background: linear-gradient(180deg, #8696aa 0%, #a8b6c6 55%, #cbd4de 100%); }
+.t-day.w-fog .sky      { background: linear-gradient(180deg, #c3ccd6 0%, #dbe1e6 55%, #ecefef 100%); }
+.t-dawn.w-clouds .sky, .t-dawn.w-rain .sky { background: linear-gradient(180deg, #b9aab3 0%, #d3c8c6 50%, #d3d9e2 100%); }
+.t-dawn.w-fog .sky     { background: linear-gradient(180deg, #dccfcb 0%, #e8e1dc 50%, #e6e9ee 100%); }
+.t-dusk.w-clouds .sky, .t-dusk.w-rain .sky { background: linear-gradient(180deg, #6b6789 0%, #9c8798 55%, #bfa38f 100%); }
+.t-dusk.w-fog .sky     { background: linear-gradient(180deg, #8f88a8 0%, #c2aab2 55%, #dcc3ad 100%); }
+.t-evening.w-clouds .sky, .t-evening.w-rain .sky { background: linear-gradient(180deg, #2b2c4c 0%, #45435f 60%, #655b77 100%); }
+.t-evening.w-fog .sky  { background: linear-gradient(180deg, #3a3960 0%, #5d567c 60%, #85758f 100%); }
+.t-night.w-clouds .sky, .t-night.w-rain .sky { background: linear-gradient(180deg, #14172a 0%, #222740 60%, #313350 100%); }
+.t-night.w-fog .sky    { background: linear-gradient(180deg, #1c2136 0%, #32374f 60%, #4a4d66 100%); }
+
+/* the moon: the real one, from NASA's map of it, lit like tonight's (js/moon.js), with a soft glow around the part that's lit */
+.moon { width: 69px; height: 69px; border-radius: 0; box-shadow: none; transform: none; }
+.moon canvas { position: absolute; left: 7px; top: 7px; width: 55px; height: 55px; filter: drop-shadow(0 0 5px rgba(255, 236, 190, .5)); }
+/* top right, where the sun is by day: open sky in every room, over the swing and beside the last charm */
+.room .window .moon { left: calc(84% - 34.5px); right: auto; top: calc(36% - 34.5px); }
+@media (max-height: 700px) { .room .window .moon { transform: scale(.73); left: calc(89.4% - 34.5px); top: calc(34.5% - 34.5px); } }
+/* nothing on the sill but the familiar (it stands further left then): the rising sun further out, not on its hat */
+.room.no-plant:not(.no-swing) .window.t-dawn .sun { left: calc(16% - 37px); }
+
+/* sun, moon and stars hide behind a grey sky; fog lets them glow through faintly */
+.w-clouds .sun, .w-rain .sun, .w-clouds .moon, .w-rain .moon { opacity: 0 !important; }
+.w-clouds .stars, .w-rain .stars, .w-fog .stars { opacity: 0 !important; animation: none; }
+.t-day.w-fog .sun, .t-dawn.w-fog .sun { opacity: .38; }
+.t-night.w-fog .moon, .t-evening.w-fog .moon { opacity: .35; }
+.t-night.w-partly .stars { opacity: .6; }
+
+/* ---------- the clouds ---------- */
+/* They sail from left to right behind the frame, the charms and the plants (the box ends under the frame's wood, so no cut edge shows).
+   js/clouds.js gives each another shape and height whenever it comes back, and spreads them out at the start. All are painted at one scale:
+   never set a size here, or that one looks sharper than the others.
+   As many as there are outside: none on a clear day, two on a mostly clear one, five when it's partly cloudy, nine on a grey day, all of them grey (white ones only when the sky is blue). Faint after dark. Only transform moves: easy on the battery. */
+.clouds, .grey-clouds { position: absolute; inset: 2.5% 2.5% 0 2.5%; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 2s; }
+.cloud { --w: 120px; --shape: 8 / 5; position: absolute; left: 0; top: var(--y, 40%); width: var(--w); aspect-ratio: var(--shape);
+  background: center / contain no-repeat; animation: sail var(--secs, 80s) linear var(--from, 0s) infinite; will-change: transform; }
+@keyframes sail { from { transform: translate(-100%, -50%); } to { transform: translate(372px, -50%); } }
+.cloud[data-shape="left"] { --w: 132px; --shape: 434 / 254; background-image: url("assets/sky-cloud-left.webp"); }
+.cloud[data-shape="right"] { --w: 139px; --shape: 460 / 255; background-image: url("assets/sky-cloud-right.webp"); }
+.cloud[data-shape="humps"] { --w: 142px; --shape: 468 / 230; background-image: url("assets/sky-cloud-humps.webp"); }
+.cloud[data-shape="bank"] { --w: 152px; --shape: 500 / 227; background-image: url("assets/sky-cloud-bank.webp"); }
+.cloud[data-shape="cotton"] { --w: 128px; --shape: 422 / 280; background-image: url("assets/sky-cloud-cotton.webp"); }
+.cloud[data-shape="cat"] { --w: 126px; --shape: 417 / 273; background-image: url("assets/sky-cloud-cat.webp"); }
+.cloud[data-shape="tiny"] { --w: 63px; --shape: 207 / 124; background-image: url("assets/sky-cloud-tiny.webp"); }
+.cloud[data-shape="small-a"] { --w: 77px; --shape: 255 / 159; background-image: url("assets/sky-cloud-small-a.webp"); }
+.cloud[data-shape="small-b"] { --w: 88px; --shape: 290 / 142; background-image: url("assets/sky-cloud-small-b.webp"); }
+.cloud[data-shape="small-c"] { --w: 98px; --shape: 323 / 122; background-image: url("assets/sky-cloud-small-c.webp"); }
+.cloud[data-shape="small-d"] { --w: 83px; --shape: 274 / 145; background-image: url("assets/sky-cloud-small-d.webp"); }
+.cloud[data-shape="grey-left"] { --w: 132px; --shape: 434 / 254; background-image: url("assets/sky-cloud-grey-left.webp"); }
+.cloud[data-shape="grey-right"] { --w: 139px; --shape: 460 / 255; background-image: url("assets/sky-cloud-grey-right.webp"); }
+.cloud[data-shape="grey-humps"] { --w: 142px; --shape: 468 / 230; background-image: url("assets/sky-cloud-grey-humps.webp"); }
+.cloud[data-shape="grey-bank"] { --w: 152px; --shape: 500 / 227; background-image: url("assets/sky-cloud-grey-bank.webp"); }
+.cloud[data-shape="grey-small-c"] { --w: 98px; --shape: 323 / 122; background-image: url("assets/sky-cloud-grey-small-c.webp"); }
+.cloud[data-shape="grey-small-d"] { --w: 83px; --shape: 274 / 145; background-image: url("assets/sky-cloud-grey-small-d.webp"); }
+/* a grey day: every cloud is the same grey, never a white one between them */
+:is(.w-clouds, .w-rain) .cloud[data-shape="left"] { background-image: url("assets/sky-cloud-grey-left.webp"); }
+:is(.w-clouds, .w-rain) .cloud[data-shape="right"] { background-image: url("assets/sky-cloud-grey-right.webp"); }
+:is(.w-clouds, .w-rain) .cloud[data-shape="humps"] { background-image: url("assets/sky-cloud-grey-humps.webp"); }
+:is(.w-clouds, .w-rain) .cloud[data-shape="bank"] { background-image: url("assets/sky-cloud-grey-bank.webp"); }
+:is(.w-clouds, .w-rain) .cloud[data-shape="cotton"] { background-image: url("assets/sky-cloud-grey-cotton.webp"); }
+:is(.w-clouds, .w-rain) .cloud[data-shape="cat"] { background-image: url("assets/sky-cloud-grey-cat.webp"); }
+:is(.w-clouds, .w-rain) .cloud[data-shape="tiny"] { background-image: url("assets/sky-cloud-grey-tiny.webp"); }
+:is(.w-clouds, .w-rain) .cloud[data-shape="small-a"] { background-image: url("assets/sky-cloud-grey-small-a.webp"); }
+:is(.w-clouds, .w-rain) .cloud[data-shape="small-b"] { background-image: url("assets/sky-cloud-grey-small-b.webp"); }
+:is(.w-clouds, .w-rain) .cloud[data-shape="small-c"] { background-image: url("assets/sky-cloud-grey-small-c.webp"); }
+:is(.w-clouds, .w-rain) .cloud[data-shape="small-d"] { background-image: url("assets/sky-cloud-grey-small-d.webp"); }
+@media (max-height: 700px) { .cloud { width: calc(var(--w) * .84); } }      /* (all of them alike) */
+.t-day .clouds, .t-dawn .clouds { opacity: 1; }
+.t-dusk .clouds { opacity: .55; }
+.t-evening .clouds { opacity: .3; }
+.t-night .clouds { opacity: .17; }
+.w-clear .clouds, .w-fog .clouds { opacity: 0 !important; }
+.w-clouds .clouds, .w-rain .clouds, .w-rain .grey-clouds { opacity: 1 !important; }
+.w-clouds .grey-clouds { opacity: .8 !important; }      /* (softer: a grey day, not smoke) */
+.w-mostly .clouds :is(.c2, .c3, .c5) { display: none; }
+.t-dusk.w-clouds :is(.clouds, .grey-clouds), .t-dusk.w-rain :is(.clouds, .grey-clouds) { filter: brightness(.9) saturate(.8) opacity(.68); }     /* (see-through: they take on the evening's colours) */
+.t-evening.w-clouds :is(.clouds, .grey-clouds), .t-evening.w-rain :is(.clouds, .grey-clouds) { filter: brightness(.6) saturate(.7) opacity(.7); }
+.t-night.w-clouds :is(.clouds, .grey-clouds), .t-night.w-rain :is(.clouds, .grey-clouds) { filter: brightness(.42) saturate(.6) opacity(.7); }
+/* motion off: a few rest in open sky */
+.calm .cloud { animation: none; left: var(--rest-x); top: var(--rest-y); transform: translateY(-50%); }
+@media (prefers-reduced-motion: reduce) { .cloud { animation: none; left: var(--rest-x); top: var(--rest-y); transform: translateY(-50%); } }
+.cloud.c1 { --rest-x: 9%; --rest-y: 59%; }
+.cloud.c4 { --rest-x: 62%; --rest-y: 77%; }
+.room:not(.no-swing) .cloud.c1 { --rest-x: 5%; --rest-y: 37%; }      /* under the charms */
+.room:not(.no-swing) .cloud.c4 { --rest-x: 65%; --rest-y: 81%; }      /* under the swing */
+.cloud.g1 { --rest-x: 25%; --rest-y: 7%; }      /* on a grey day: one in each pane, with room between them */
+.cloud.g2 { --rest-x: 55%; --rest-y: 39%; }
+.cloud.g4 { --rest-x: -5%; --rest-y: 66%; }
+.calm :is(.c2, .c3, .c5, .g3), .calm .w-mostly .c4 { display: none; }
+@media (prefers-reduced-motion: reduce) { .cloud:is(.c2, .c3, .c5, .g3), .w-mostly .cloud.c4 { display: none; } }
+
+/* rain: painted streaks slide down behind the glass; still when motion is calm */
+.rain, .fog { position: absolute; inset: 2.5% 2.5% 0 2.5%; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 2s; }
+.rain i { position: absolute; left: 0; right: 0; top: -160px; bottom: 0; background: url("assets/sky-rain.webp") 0 0 / 160px 160px repeat;
+  animation: rain-fall .85s linear infinite; will-change: transform; }
+@keyframes rain-fall { from { transform: translateY(0); } to { transform: translateY(160px); } }
+/* a second, softer and slower layer further away: fuller rain with a little depth */
+.rain i.r2 { top: -230px; background-size: 230px 230px; background-position: 70px 40px; opacity: .55; animation: rain-fall-far 1.3s linear infinite; }
+@keyframes rain-fall-far { from { transform: translateY(0); } to { transform: translateY(230px); } }
+.w-rain .rain { opacity: 1; }
+.t-dusk.w-rain .rain { opacity: .8; }
+.t-evening.w-rain .rain, .t-night.w-rain .rain { opacity: .6; }
+.calm .rain i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .rain i { animation: none; } }
+
+/* fog: soft mist bands drifting slowly across the panes */
+.fog i { position: absolute; left: 0; right: -400px; height: 150px; background: url("assets/sky-fog.webp") 0 0 / 400px 150px repeat-x; animation: fog-drift 90s linear infinite; will-change: transform; }
+.fog i.f1 { top: calc(34% - 75px); }
+.fog i.f2 { top: calc(66% - 75px); opacity: .85; animation-duration: 140s; animation-direction: reverse; }
+@keyframes fog-drift { from { transform: none; } to { transform: translateX(-400px); } }
+.w-fog .fog { opacity: .95; }
+.t-evening.w-fog .fog, .t-night.w-fog .fog { opacity: .4; }
+.calm .fog i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .fog i { animation: none; } }
+
+/* what isn't in the sky just now rests: easy on the battery */
+.window:not(.w-rain) .rain i, .window:not(.w-fog) .fog i, .window:not(.w-clouds, .w-rain) .grey-clouds .cloud, .window:is(.w-clear, .w-fog) .clouds .cloud { animation-play-state: paused; }
+
+/* a plant rests at night (a prayer plant folds its leaves up); a soil check due still shows the droop */
+.sill-row .plant img { transition: filter 1.8s ease, opacity 1.2s ease; }
+.plant .folded { opacity: 0; }
+.room[data-time="night"] .plant:not(.droop) .perky { opacity: 0; }
+.room[data-time="night"] .plant:not(.droop) .folded { opacity: 1; }
+
+/* labels (Settings > Show labels; off by default): small pale-parchment tags under the charms */
+.charm-tag {
+  margin-top: 1px; padding: 0 6px 1px; border-radius: 3px; font-size: 11px; font-weight: 600; letter-spacing: .3px; line-height: 1.35;
+  background: rgba(250, 241, 224, .72); color: rgba(98, 76, 92, .85); white-space: nowrap; pointer-events: none; transform: rotate(-1.5deg);
+}
+.window.t-evening .charm-tag, .window.t-night .charm-tag { background: rgba(250, 241, 224, .55); color: rgba(70, 52, 66, .9); }
+.room.labels .charm-plus { top: calc(var(--str, 40px) + 22px); }
+
+/* the Trends notebook icon sits with the sound and gear icons */
+.wall-icons { gap: 0; }
+
+/* Settings: weather */
+#settings-sheet .city-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+#settings-sheet .city-row input {
+  flex: 1; min-width: 0; min-height: 44px; font-size: 16px; padding: 6px 10px; color: var(--ink);
+  background: rgba(255, 251, 243, .8); border: 1.5px dashed rgba(110, 84, 128, .4); border-radius: 8px 10px 9px 11px;
+}
+#settings-sheet .city-results { display: flex; flex-direction: column; gap: 6px; margin-top: 6px; }
+#settings-sheet .city-results .place { text-align: left; font-weight: 600; }
+#settings-sheet .city-now p { margin: 6px 0; }
+#settings-sheet .city-now .city-name { font-weight: 700; color: var(--plum); }
+#settings-sheet .city-now .row { display: flex; gap: 8px; }
+#settings-sheet .city-now[hidden], #settings-sheet .city-find[hidden] { display: none; }
+#settings-sheet a { color: var(--plum); }
+
+/* ---------- Trends: the same parchment sheet as Settings ---------- */
+#trends-sheet { background: rgba(70, 45, 30, .32); }
+#trends-sheet .sheet {
+  background: none; border-radius: 0;
+  border-style: solid; border-color: transparent; border-width: 40px 14px 0 14px;
+  border-image: var(--note-paper) 175 110 110 110 fill / 40px 14px 0 14px stretch;
+  padding: 0 10px calc(env(safe-area-inset-bottom) + 18px);
+  filter: drop-shadow(0 -3px 8px rgba(70, 40, 20, .28));
+  color: var(--ink);
+}
+#trends-sheet .card-head {
+  position: sticky; top: 0; z-index: 3; margin: 0 -10px; padding: 2px 10px 10px;
+  background: linear-gradient(180deg, rgb(251, 224, 176) 0, rgb(251, 227, 181) 82%, rgba(251, 228, 184, 0) 100%);
+}
+#trends-sheet h2 { font-size: 20px; color: var(--plum); }
+#trends-sheet h3 { color: var(--plum); font-size: 16.5px; margin: 14px 0 4px; }
+#trends-sheet .btn {
+  background: #f8eedc; color: var(--plum); font-weight: 700; border-radius: 12px 15px 11px 14px;
+  box-shadow: inset 0 0 0 1.5px rgba(110, 84, 128, .45), 0 1px 0 rgba(90, 60, 40, .2);
+}
+.trends .t-span { margin: 0; font-size: 13.5px; color: #6f5a66; }
+.trends .t-hello { margin: 18px 0 6px; font-size: 17px; line-height: 1.45; color: var(--plum); font-weight: 600; text-align: center; }
+.trends .t-center { text-align: center; padding: 0 12px; }
+.trends .t-part { border-top: 1px solid rgba(90, 60, 40, .16); margin-top: 8px; }
+.trends .t-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.trends .t-row { display: grid; grid-template-columns: 46px 1fr auto; grid-template-rows: auto auto; column-gap: 8px; align-items: center; min-height: 48px; }
+.trends .t-charm { width: 46px; height: 46px; grid-row: 1 / 3; filter: drop-shadow(0 1px 2px rgba(40, 25, 50, .22)); }
+.trends .t-what { font-weight: 700; color: var(--plum); font-size: 15.5px; align-self: end; }
+.trends .t-how { font-size: 15px; color: #5a4650; align-self: start; grid-column: 2; }
+.trends .t-how b { color: var(--ink); }
+.trends .t-n { grid-column: 3; grid-row: 1 / 3; font-size: 12.5px; color: #7d6874; }
+.trends .t-few, .trends .t-foot { margin: 4px 0 0; font-size: 14.5px; color: #5a4650; }
+.trends .t-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; margin-top: 6px; }
+.trends .t-wd { text-align: center; font-size: 11.5px; font-weight: 700; color: #7d6874; }
+.trends .t-day {
+  position: relative; aspect-ratio: 1 / 1; max-height: 42px; border-radius: 7px 9px 8px 10px; background: rgba(255, 250, 240, .55);
+  display: flex; align-items: flex-start; justify-content: flex-start;
+}
+.trends .t-day.later { background: transparent; }
+.trends .t-day.today { box-shadow: inset 0 0 0 1.5px rgba(110, 84, 128, .55); }
+.trends .t-num { font-size: 11px; color: #6a5562; padding: 2px 0 0 4px; line-height: 1; }   /* dark enough to read */
+.trends .t-can { position: absolute; width: 22px; height: 22px; right: 50%; bottom: 2px; transform: translateX(50%);   /* watering can, not a drop */
+  -webkit-touch-callout: none; user-select: none; pointer-events: none; }
+.trends .t-day.drank { background: rgba(214, 232, 244, .65); }
+
+/* ---------- 1.6: familiars + pots, long-press pickers ---------- */
+/* long-press the pot or the familiar (same feel as the mug): no phone image menu or text selection */
+#plant-btn, #plant-btn img, #cat-btn, #cat-btn *, .pick-opt, .pick-opt img { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+#plant-btn, #cat-btn .hit { touch-action: manipulation; }
+/* the pot's own soil + back rim sit behind the plant's stems (every pot but the frog, whose mouth is in the prayer plant's own pictures) */
+.plant .pot-back { transition: none; }
+#plant-btn.lifted img { translate: 0 -4px; transition: translate .16s ease; }
+#cat-btn.lifted .cat { translate: 0 -5px; transition: translate .16s ease; }
+.pick-grid { display: grid; gap: 0 6px; padding-top: 2px; }
+.pot-grid { grid-template-columns: repeat(4, 1fr); }
+.fam-grid { grid-template-columns: repeat(4, 1fr); padding-right: 20px; }   /* 8 familiars = two tidy rows of 4; 20 px keeps the × clear of the top-right one */
+.pick-opt {
+  background: none; border: 0; padding: 2px; border-radius: 14px; min-height: 48px; min-width: 44px;
+  display: flex; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent;
+}
+.pick-opt img { display: block; height: auto; pointer-events: none; }
+.pot-opt img { width: 54px; }
+.fam-opt img { width: 50px; }
+.pick-opt.on { background: rgba(239, 228, 242, .75); box-shadow: inset 0 0 0 2px var(--plum); }
+.pick-opt:active { transform: scale(.94); }
+@media (max-height: 700px) { .pot-opt img { width: 50px; } .fam-opt img { width: 46px; } .pick-opt { min-height: 46px; } }
+
+/* ---------- 1.7: quick tour, the "new things" note, the plant optional + renamed ---------- */
+/* "I don't have a plant": the familiar and the mug move in a little, so the sill still looks balanced */
+.room.no-plant .cat-wrap { left: 36%; }
+.room.no-plant .sill-row .mug { right: 22%; }
+
+/* the tour: the room dimmed warm (never black), a soft ring of light around each part it shows, one parchment note */
+body.touring { overflow: hidden; }
+body.touring #notes > .paper, body.touring #peek { visibility: hidden; }   /* real notes wait under the tour */
+.tour { position: fixed; inset: 0; z-index: 60; animation: fade .35s ease; -webkit-user-select: none; user-select: none; }
+.tour-block { position: absolute; inset: 0; touch-action: none; }
+.tour-dim { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.tour-shade { fill: rgba(52, 32, 22, .5); }
+.tour-rings { position: absolute; inset: 0; pointer-events: none; }
+.tour-ring {
+  position: fixed; pointer-events: none;
+  box-shadow: 0 0 0 2.5px rgba(255, 244, 222, .95), 0 0 18px 5px rgba(255, 204, 128, .58);
+  animation: tour-glow 2.6s ease-in-out infinite;
+}
+@keyframes tour-glow { 50% { box-shadow: 0 0 0 2.5px rgba(255, 249, 235, 1), 0 0 28px 9px rgba(255, 204, 128, .78); } }
+/* a soft fingertip: a ripple for "tap", a press that stays down for "press and hold" */
+.tour-dot {
+  position: fixed; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; pointer-events: none;
+  background: rgba(255, 251, 242, .92); box-shadow: 0 1px 5px rgba(60, 35, 20, .45), inset 0 0 0 2px rgba(110, 84, 128, .35);
+}
+.tour-dot::after { content: ""; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid rgba(255, 248, 232, .95); opacity: 0; }
+.tour-dot.tap::after { animation: tour-ripple 1.9s ease-out infinite; }
+@keyframes tour-ripple { 0% { transform: scale(1); opacity: .95; } 75%, 100% { transform: scale(2.3); opacity: 0; } }
+.tour-dot.hold { animation: tour-press 2.6s ease-in-out infinite; }
+.tour-dot.hold::after { inset: -9px; border-width: 3px; animation: tour-hold 2.6s ease-in-out infinite; }
+@keyframes tour-press { 0%, 100% { transform: scale(1); } 14%, 78% { transform: scale(.8); } }
+@keyframes tour-hold { 0%, 14% { opacity: 0; transform: scale(.7); } 60%, 78% { opacity: 1; transform: scale(1); } 100% { opacity: 0; transform: scale(1.12); } }
+.tour-dot.small { scale: .6; }   /* the two little pots on the swing */
+/* calm motion: everything still; "hold" keeps a quiet ring so it still reads as press-and-hold */
+.calm .tour-dot.hold::after { opacity: .85; transform: none; }
+@media (prefers-reduced-motion: reduce) { .tour-dot.hold::after { opacity: .85; transform: none; } }
+
+.tour .tour-card, .tour .tour-sample { position: fixed; margin: 0; }
+.tour .tour-card { z-index: 2; gap: 10px; transform: rotate(-.6deg); }
+.tour .tour-card.step-in { animation: tour-in .32s cubic-bezier(.2, .9, .3, 1.1) both; }
+@keyframes tour-in { from { opacity: 0; transform: translateY(10px) rotate(-.6deg); } }
+.tour .tour-sample { z-index: 1; pointer-events: none; transform: rotate(1deg); }
+.tour-sample .note-title { position: relative; top: 3px; }
+.tour-sample .chip { display: inline-flex; align-items: center; justify-content: center; }
+.tour-text { position: relative; top: 3px; font-size: 17px; line-height: 1.35; font-weight: 600; color: var(--ink); text-align: center; text-wrap: balance; }
+.tour-title { position: relative; top: 3px; font-size: 18px; font-weight: 700; color: var(--plum); text-align: center; }
+.tour-dots { display: flex; justify-content: center; align-items: center; gap: 6px; }
+.tour-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(110, 84, 128, .22); }
+.tour-dots i.seen { background: rgba(110, 84, 128, .45); }
+.tour-dots i.on { width: 16px; border-radius: 4px; background: var(--plum); }
+.tour-foot { display: flex; gap: 8px; }
+.tour-foot .chip { flex: 1; min-height: 44px; white-space: nowrap; padding: 8px 12px; }
+.tour-foot .chip.ghost { flex: 0 0 auto; min-width: 78px; }
+.tour .chip.main { background: var(--plum); color: #fdf3e2; box-shadow: 0 1px 0 rgba(60, 40, 70, .4); }   /* the way on: the only solid one */
+.tour .chip:focus, .news-note .chip:focus { outline: none; }
+.tour .chip:focus-visible, .tour input:focus-visible, .news-note .chip:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.tour-field, .tour-switch { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; font-size: 15.5px; color: #5a4650; }
+.tour-field[hidden] { display: none !important; }
+.tour-switch input[type="checkbox"][role="switch"] { background: rgba(110, 84, 128, .22); }
+.tour-switch input[type="checkbox"][role="switch"]:checked { background: #86a366; }
+.tour-field input, #settings-sheet .name-input {
+  width: 9.5em; min-width: 0; min-height: 44px; font-size: 16px; padding: 6px 10px; color: var(--ink); -webkit-user-select: text; user-select: text;
+  background: rgba(255, 251, 243, .85); border: 1.5px dashed rgba(110, 84, 128, .4); border-radius: 8px 10px 9px 11px;
+}
+@media (max-height: 700px) {
+  .tour .tour-card, .tour .tour-sample { border-width: 32px 26px 24px 26px; border-image-width: 32px 26px 24px 26px; }
+  .tour .tour-card { gap: 8px; }
+}
+
+/* the one-time note for a phone that already had entries */
+.news-note { gap: 10px; }
+.news-note .news-line { position: relative; top: 3px; font-size: 16.5px; font-weight: 700; color: var(--plum); text-align: center; }
+.news-note .row .chip.ghost { flex: 0 0 auto; min-width: 104px; }
+#settings-sheet #tour-btn, #settings-sheet [data-change] { min-height: 44px; }   /* a full 44 px tap target, like the rows around it */
+
+/* v1.8.1: no keyboard focus box after a tap (iPhone drew one round the familiar, mug or pot when a card closed).
+   Text boxes keep theirs; the Tab key turns rings back on (js/main.js, html.touch-input). */
+.touch-input :focus-visible:not(input):not(textarea) { outline: none !important; }
+
+/* v1.8.2 (double-tapping the screen zoomed in and out): no double-tap zoom anywhere, not just on buttons.
+   Two-finger pinch zoom still works (no user-scalable=no). .tour-block keeps touch-action: none (a class beats body *). */
+html, body, body * { touch-action: manipulation; }
+
+/* ---------- 1.9: a second plant, on a simple two-cord hanger above the mug ----------
+   The ring sits on the window's middle bar (about 51% down the window art); its height follows the room between the bar and
+   the mug, so it never touches the mug on a small phone. Its pot, soil and leaves use the same 440 x 468 box as the one on the sill. */
+.swing {
+  position: absolute; z-index: 2; right: 5.2%; top: 49.6%; height: min(113px, calc(50.3% - 69px)); aspect-ratio: 713 / 1083;
+  pointer-events: none; transform-origin: 50% 3%;
+}
+.swing[hidden], .hanger[hidden] { display: none; }
+.swing img { position: absolute; pointer-events: none; -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+.swing .hang { left: 0; top: 0; width: 100%; height: 100%; }
+.t-day .swing .hang, .t-dawn .swing .hang { filter: brightness(.88) drop-shadow(0 0 .4px rgba(84, 58, 38, .8)); }   /* thin ropes, still easy to see on a pale sky */
+.swing:not(.both) .two, .swing.both .one { display: none; }
+.hanger {
+  position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; pointer-events: auto;
+  padding: 0; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
+}
+.hang-plant { position: absolute; left: -18.74%; top: -1.6%; width: 141.2%; height: 98.93%; pointer-events: none; }
+.hang-plant img { left: 0; top: 0; width: 100%; height: 100%; transform-origin: 50% 78%; transition: filter 1.8s ease, opacity 1.2s ease; }
+.hang-plant .pot, .hang-plant .pot-back { transition: filter 1.8s ease; }
+.hanger[data-big="true"] .leaves { scale: .92; }   /* big plants a little smaller up here: the ring they hang from stays in view */
+.swing.both .hanger[data-big="true"] .leaves { scale: .84; }   /* and a little more side by side, so two bushy ones don't grow into one */
+/* v1.10: a third plant beside the second on one wider swing. Each button is just that plant's own
+   space (the leaves and pot in the 440 x 468 box: x 57-372, y 150-466), so a tap always finds the right one. */
+.swing.both { right: 4.3%; aspect-ratio: 106 / 113; }
+.swing.both .hanger { height: auto; aspect-ratio: 315 / 316; bottom: 4%; }
+.swing.both #plant2-btn { left: 37.6%; width: 67.5%; }
+.swing.both #plant3-btn { left: 1.5%; width: 45.9%; z-index: 1; }
+.swing.both #plant3-btn::after { content: ''; position: absolute; inset: -6px 0 -5px -7px; }   /* never a tiny target */
+.swing.both .hang-plant { left: -18.1%; top: -47.47%; width: 139.68%; height: 148.1%; }
+.swing.both .hanger[data-tall="true"]::before { content: ''; position: absolute; inset: -44% 0 0; }   /* a tall plant: its top leaves can be tapped too */
+/* (v1.11) other pairs on the wide swing: two of the same size share it evenly; a baby on the right = the mirror image */
+.swing.both.even #plant2-btn { left: 42.9%; width: 62%; }
+.swing.both.even #plant3-btn { left: -2.9%; width: 62%; z-index: auto; }
+.swing.both.even.babies #plant2-btn { left: 46%; width: 50%; }
+.swing.both.even.babies #plant3-btn { left: 4%; width: 50%; }
+.swing.both.flip #plant2-btn { left: 54.1%; width: 45.9%; z-index: 1; }
+.swing.both.flip #plant3-btn { left: -3%; width: 67.5%; z-index: auto; }
+.swing.both.flip #plant3-btn::after, .swing.both.even:not(.babies) #plant3-btn::after { content: none; }
+.swing.both.flip #plant2-btn::after { content: ''; position: absolute; inset: -6px -7px -5px 0; }
+/* two of the same size overlap a little in the middle: each takes the taps on its own half, so a tap finds the nearer pot */
+.swing.both.even .hanger { pointer-events: none; --mid: 13.1%; }
+.swing.both.even.babies .hanger { --mid: 8%; }
+.swing.both.even .hanger::before { content: ''; position: absolute; pointer-events: auto; inset: var(--up, 0) var(--mid) 0 0; }
+.swing.both.even #plant2-btn::before { inset: var(--up, 0) 0 0 var(--mid); }
+.swing.both.even .hanger[data-tall="true"]::before { --up: -44%; }
+.swing.both.even #plant3-btn::after { content: none; }
+@media (max-height: 700px) { .swing.both { right: 3.2%; aspect-ratio: 110 / 100; } }
+.hang-plant .droopy, .hang-plant .folded { opacity: 0; }
+.hanger.droop .perky { opacity: 0; }
+.hanger.droop .droopy { opacity: 1; }
+.room[data-time="night"] .hanger:not(.droop) .perky { opacity: 0; }
+.room[data-time="night"] .hanger:not(.droop) .folded { opacity: 1; }
+.hanger.perk .leaves { animation: perk .9s cubic-bezier(.3, 1.6, .5, 1); }
+.swing.sway { animation: hang-sway 1.8s ease-in-out; }
+@keyframes hang-sway { 0%, 100% { transform: none; } 25% { transform: rotate(2.2deg); } 55% { transform: rotate(-1.6deg); } 80% { transform: rotate(.7deg); } }
+.hanger.lifted { translate: 0 -3px; transition: translate .16s ease; }
+.calm .swing.sway, .calm .hanger.perk .leaves { animation: none; }
+@media (prefers-reduced-motion: reduce) { .swing.sway, .hanger.perk .leaves { animation: none; } }
+#plant2-row[hidden], #plant2-settings[hidden], #plant3-row[hidden], #plant3-settings[hidden], #tips-first[hidden], #tips-second[hidden], #tips-third[hidden] { display: none; }
+.pick-title { margin: 0 0 2px; text-align: center; font-size: 14px; font-weight: 700; color: var(--plum); }
+.pick-title[hidden] { display: none; }
+
+/* ---------- 1.11: the setup's notes (same layer and paper as the tour), and rooms that keep less ---------- */
+/* no mug: the familiar and a plant on the sill move toward the middle, unless a plant hangs on that side */
+.room.no-mug.no-swing:not(.no-plant) .cat-wrap { left: 62%; }
+.room.no-mug.no-swing:not(.no-plant) .sill-row .plant { left: 15%; }
+.room.no-mug.no-plant .cat-wrap { left: 50%; }
+.setup .tour-card { overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
+@media (min-height: 701px) { .setup .tour-card { border-width: 32px 26px 24px 26px; border-image-width: 32px 26px 24px 26px; gap: 9px; } }
+.setup .tour-title { font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
+.setup .tour-title:focus { outline: none; }
+.setup-ask { font-size: 16px; line-height: 1.3; text-align: center; color: #5a4650; margin-top: -2px; }
+.setup-hello { margin: 0; font-size: 16.5px; line-height: 1.32; font-weight: 600; text-align: center; text-wrap: balance; color: var(--ink); }
+/* the hello: the whole room lit, and a note low enough to leave everything on the sill in view */
+.setup-card[data-page="keep"] { gap: 7px; }
+.setup-card[data-page="keep"] .setup-keep { gap: 6px; }
+.setup-card[data-page="keep"] .keep-pic { height: 48px; }
+.setup-card[data-page="keep"] .keep-pic > img { height: 46px; }
+.setup-card[data-page="keep"] .keep-pic .mini { width: 45px; height: 48px; }
+.setup-card[data-page="keep"] .setup-link { margin: -8px 0 0; }
+.setup .tour-shade { transition: fill .45s ease; }
+.setup.bright .tour-shade { fill: rgba(52, 32, 22, 0); }
+.setup-tip { font-size: 14px; line-height: 1.35; text-align: center; color: #5a4650; }
+.setup-warn { font-size: 14px; line-height: 1.3; text-align: center; color: #842f43; font-weight: 600; }
+.setup-ask, .setup-tip, .setup-warn { margin-bottom: 0; }
+.setup-link {
+  align-self: center; flex: none; border: 0; background: none; min-height: 44px; margin: -6px 0; padding: 0 8px; font-size: 15px; font-weight: 700; color: var(--plum);
+  text-decoration: underline dotted; text-underline-offset: 3px; -webkit-tap-highlight-color: transparent;
+}
+/* what to keep: three pictures, on or off */
+.setup-keep { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.keep-opt {
+  position: relative; border: 0; background: rgba(255, 251, 243, .55); border-radius: 14px 16px 13px 15px; padding: 6px 2px 5px; min-height: 80px;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; color: var(--soft-ink); -webkit-tap-highlight-color: transparent;
+}
+.keep-pic { display: flex; align-items: center; justify-content: center; height: 54px; }
+.keep-pic > img { width: 54px; height: 50px; object-fit: contain; display: block; }
+.keep-word { font-size: 15px; font-weight: 700; }
+.keep-say { font-size: 11.5px; line-height: 1.2; margin-top: 1px; white-space: nowrap; letter-spacing: -.1px; color: #5a4650; }
+.keep-opt:not(.on) .keep-pic { filter: grayscale(.85); opacity: .45; }
+.keep-opt.on { background: rgba(239, 228, 242, .75); box-shadow: inset 0 0 0 2px var(--plum); color: var(--plum); }
+.keep-opt.on::after {   /* a small tick: on or off never rests on colour alone */
+  content: "\2713"; position: absolute; top: 4px; right: 5px; width: 18px; height: 18px; border-radius: 50%; background: var(--plum); color: #fff;
+  font-size: 12px; font-weight: 700; line-height: 18px; text-align: center;
+}
+/* a row of pictures that scrolls sideways; its soft edges say there is more */
+.setup-row {
+  display: flex; gap: 2px; margin: 0 -8px; padding: 2px 16px 2px 10px; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; touch-action: pan-x;
+  position: relative; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9px, #000 calc(100% - 15px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 9px, #000 calc(100% - 15px), transparent 100%);
+}
+.setup-row::-webkit-scrollbar { display: none; }
+.setup-row .pick-opt { flex: 0 0 auto; width: 63px; min-height: 56px; }   /* (never a whole number of them: a cut one shows there's more) */
+.setup-row .pick-opt > img { width: 52px; height: 50px; object-fit: contain; }
+.mini { position: relative; display: block; flex: none; width: 51px; height: 54px; }
+.mini img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.setup .tour-field { min-height: 44px; }
+.setup .tour-field input { flex: 1; width: auto; max-width: 13em; }
+/* while the setup is open the room sits a little higher (js/setup.js), so the tallest note leaves the whole sill in view */
+main.room { margin-top: calc(-1 * var(--lift, 0px)); min-height: calc(100vh + var(--lift, 0px)); min-height: calc(100dvh + var(--lift, 0px)); }
+@media (orientation: landscape) and (max-height: 560px) { main.room { min-height: calc(720px + var(--lift, 0px)); } }
+body:has(#setup) :is(.wall-top, #cups) { visibility: hidden; }
+.setup .name-word small { display: block; font-size: 11.5px; line-height: 1.1; color: var(--soft-ink); }
+.setup-days { display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 44px; }
+.setup-days .chip { flex: 0 0 auto; min-width: 46px; min-height: 44px; padding: 0; font-size: 20px; line-height: 1; }
+.days-say { margin: 0; text-align: center; text-wrap: balance; font-size: 14.5px; line-height: 1.25; color: var(--ink); }
+.days-say b, .days-say span { display: block; }
+.days-say span { font-size: 12.5px; color: var(--soft-ink); }
+.setup-spots { display: flex; gap: 6px; justify-content: center; }
+.spot-opt {
+  flex: 1 1 auto; min-width: 0; white-space: nowrap; min-height: 44px; padding: 4px 6px; border: 0; border-radius: 999px; background: rgba(255, 251, 243, .55); font-size: 14.5px; line-height: 1.15; font-weight: 700; color: var(--soft-ink);
+  box-shadow: inset 0 0 0 1.5px rgba(110, 84, 128, .25); -webkit-tap-highlight-color: transparent;
+}
+.spot-opt:nth-last-child(3), .spot-opt:nth-last-child(3) ~ .spot-opt { font-size: 13.5px; padding: 4px 3px; }   /* three of them */
+.spot-opt.on { background: rgba(239, 228, 242, .85); box-shadow: inset 0 0 0 2px var(--plum); color: var(--plum); }
+.setup-card[data-page="install"] .tour-foot { justify-content: center; }
+/* the city: a search row, the places by that name, then the one picked with its sunrise and sunset */
+.setup .tour-title small { margin-left: 7px; font-size: 12.5px; font-weight: 600; color: var(--soft-ink); }
+.setup-city { display: flex; gap: 8px; align-items: center; }
+.setup-city[hidden], .setup-places[hidden], .setup-here[hidden] { display: none; }
+.setup-city input {
+  flex: 1; min-width: 0; min-height: 44px; font-size: 16px; padding: 6px 12px; color: var(--ink); -webkit-user-select: text; user-select: text;
+  background: rgba(255, 251, 243, .85); border: 1.5px dashed rgba(110, 84, 128, .4); border-radius: 8px 10px 9px 11px;
+}
+.setup-city .chip { flex: 0 0 auto; min-height: 44px; min-width: 68px; }
+.setup-places { display: flex; flex-direction: column; gap: 6px; max-height: 128px; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; }   /* (a cut one shows there's more) */
+.place-opt {
+  flex: none; min-height: 44px; padding: 6px 12px; border: 0; border-radius: 12px 14px 11px 13px; background: rgba(255, 251, 243, .7); box-shadow: inset 0 0 0 1.5px rgba(110, 84, 128, .25);
+  font-size: 15px; line-height: 1.2; font-weight: 600; text-align: left; color: var(--ink); -webkit-tap-highlight-color: transparent;
+}
+.setup-here { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; color: var(--ink); }
+.here-name { font-size: 17px; line-height: 1.25; overflow-wrap: anywhere; }
+.here-sun { font-size: 15px; color: #5a4650; }
+.here-picks { display: flex; gap: 8px; margin-top: 4px; }
+.here-picks .chip { min-height: 44px; min-width: 88px; }
+.setup button:focus { outline: none; }
+.setup button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.setup .tour-foot .chip { padding: 8px 10px; }
+.setup .tour-foot .chip.ghost { min-width: 64px; }
+@media (max-height: 700px) { .setup .tour-card { gap: 6px; } .setup-row .pick-opt { min-height: 52px; } .mini { width: 47px; height: 50px; } .keep-opt { min-height: 78px; } }
+
+/* the tape on the notes: each color is a paper picture of its own (Settings > Note tape) */
+body { --note-paper: url("assets/paper-note.webp"); }
+body[data-tape="rose"], .tape-opt[data-tape="rose"] { --note-paper: url("assets/paper-note-rose.webp"); }
+body[data-tape="peach"], .tape-opt[data-tape="peach"] { --note-paper: url("assets/paper-note-peach.webp"); }
+body[data-tape="sky"], .tape-opt[data-tape="sky"] { --note-paper: url("assets/paper-note-sky.webp"); }
+body[data-tape="sage"], .tape-opt[data-tape="sage"] { --note-paper: url("assets/paper-note-sage.webp"); }
+body[data-tape="none"] { --note-paper: url("assets/paper-note-none.webp"); }
+.tape-opt[data-tape="lavender"] { --note-paper: url("assets/paper-note.webp"); }
+.tape-picks { display: flex; flex: none; }
+#tape-label { white-space: nowrap; }
+.tape-opt { position: relative; flex: none; width: 42px; height: 44px; padding: 0; border: 0; border-radius: 12px; background: none; -webkit-tap-highlight-color: transparent; }
+.tape-opt::before {   /* a strip cut from the picture itself */
+  content: ""; position: absolute; left: 5px; top: 14px; width: 32px; height: 16px; background: var(--note-paper) -170px -29px / 370px auto no-repeat; rotate: -3deg;
+  clip-path: polygon(0 0, 100% 0, 95% 25%, 100% 50%, 95% 75%, 100% 100%, 0 100%, 5% 75%, 0 50%, 5% 25%);
+}
+.tape-opt[data-tape="none"]::before { background: none; clip-path: none; border: 1.5px dashed rgba(110, 84, 128, .6); border-radius: 3px; }   /* an empty place: no tape */
+@media (max-width: 380px) { .tape-opt { width: 39px; } .tape-opt::before { left: 3.5px; } }
+.tape-opt[aria-checked="true"] { background: rgba(239, 228, 242, .75); box-shadow: inset 0 0 0 2px var(--plum); }
+.tape-opt:focus { outline: none; }
+.tape-opt:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+/* hints inside empty fields: as dark as the explaining lines */
+input::placeholder, textarea::placeholder { color: #75636d; opacity: 1; }
+/* a short phone: everyone on the sill and the swing a little smaller, so there's air between them */
+@media (max-height: 700px) { .sill-row .plant, .sill-row .mug, .cat-wrap { scale: .93; transform-origin: 50% 100%; } .swing { scale: .93; transform-origin: 50% 0; } }

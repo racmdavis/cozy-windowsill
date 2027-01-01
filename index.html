@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self'; script-src 'self'; connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f7efe4">
+  <!-- every charm loads up front, so no request ever depends on which mood is picked -->
+  <link rel="preload" href="assets/charm-empty.webp" as="image">
+  <link rel="preload" href="assets/charm-1.webp" as="image">
+  <link rel="preload" href="assets/charm-2.webp" as="image">
+  <link rel="preload" href="assets/charm-3.webp" as="image">
+  <link rel="preload" href="assets/charm-4.webp" as="image">
+  <link rel="preload" href="assets/charm-5.webp" as="image">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Windowsill">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="format-detection" content="telephone=no">
+  <title>Windowsill</title>
+  <link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body data-app="windowsill">
+  <div id="banners" aria-live="polite"></div>
+
+  <main class="room" id="scene" aria-label="Your windowsill">
+    <div class="wall-top">
+      <p id="today-label" class="today"></p>
+      <div class="wall-icons">
+        <button class="icon-btn" id="open-trends" aria-label="Trends: a gentle look back">
+          <img src="assets/icon-trends.webp" alt="" draggable="false">
+        </button>
+  <button class="sound-btn" id="sound-btn" aria-label="Sounds" aria-pressed="true">
+        <img class="on" src="assets/icon-sound-on.webp" alt="" draggable="false"><img class="off" src="assets/icon-sound-off.webp" alt="" draggable="false">
+      </button>
+        <button id="open-settings" class="icon-btn" aria-label="Settings and backup">
+          <img src="assets/icon-gear.webp" alt="" draggable="false">
+        </button>
+      </div>
+    </div>
+
+    <div class="window" id="window">
+        <div class="sky" id="sky"></div>
+        <div class="stars" aria-hidden="true"></div>
+        <div class="moon" aria-hidden="true"><canvas id="moon" width="168" height="168"></canvas></div>
+        <div class="sun" aria-hidden="true"></div>
+        <div class="grey-clouds" aria-hidden="true"><div class="cloud g2"></div><div class="cloud g3"></div><div class="cloud g1"></div><div class="cloud g4"></div></div>
+        <div class="clouds" aria-hidden="true"><div class="cloud c5"></div><div class="cloud c3"></div><div class="cloud c1"></div><div class="cloud c4"></div><div class="cloud c2"></div></div>
+        <div class="sun shine" aria-hidden="true"></div>
+        <div class="rain" aria-hidden="true"><i class="r1"></i><i class="r2"></i></div>
+        <div class="fog" aria-hidden="true"><i class="f1"></i><i class="f2"></i></div>
+        <div class="glass" aria-hidden="true"></div>
+        <div class="frame art" aria-hidden="true"></div>
+        <div class="charms" id="slots" role="group" aria-label="Mood check-ins"></div>
+        <!-- the swing above the mug: a place on the left and one on the right (js/main.js fills in who lives there) -->
+        <div class="swing" id="swing" hidden>
+          <img class="hang one" src="assets/hanger.webp" alt="" draggable="false">
+          <img class="hang two" src="assets/hanger-two.webp" alt="" draggable="false">
+          <button class="hanger" id="plant3-btn" aria-label="A plant on the swing" hidden>
+            <span class="hang-plant">
+              <img class="pot-back" id="pot3-back-img" alt="" draggable="false" hidden>
+              <img class="leaves perky" alt="" draggable="false">
+              <img class="leaves droopy" alt="" draggable="false">
+              <img class="leaves folded" alt="" draggable="false">
+              <img class="pot" id="pot3-img" alt="" draggable="false">
+            </span>
+          </button>
+          <button class="hanger" id="plant2-btn" aria-label="A plant on the swing" hidden>
+            <span class="hang-plant">
+              <img class="pot-back" id="pot2-back-img" alt="" draggable="false" hidden>
+              <img class="leaves perky" alt="" draggable="false">
+              <img class="leaves droopy" alt="" draggable="false">
+              <img class="leaves folded" alt="" draggable="false">
+              <img class="pot" id="pot2-img" alt="" draggable="false">
+            </span>
+          </button>
+        </div>
+    </div>
+
+    <div class="sill-row">
+      <div class="sill" aria-hidden="true"></div>
+      <button class="prop plant" id="plant-btn" aria-label="Your plant">
+        <img class="pot-back" id="pot-back-img" alt="" draggable="false" hidden>
+        <img class="leaves perky" id="leaves-perky" alt="" draggable="false">
+        <img class="leaves droopy" id="leaves-droopy" alt="" draggable="false">
+        <img class="leaves folded" id="leaves-folded" alt="" draggable="false">
+        <img class="pot" id="pot-img" alt="" draggable="false">
+      </button>
+      <button class="cat-wrap" id="cat-btn" aria-label="Pet your familiar">
+        <div class="cat" id="cat"></div>
+        <span class="hit" aria-hidden="true"></span>
+        <div class="bubble" id="bubble" aria-hidden="true"></div>
+        <div class="hearts" id="hearts" aria-hidden="true"></div>
+      </button>
+      <button class="prop mug" id="mug-btn" aria-label="Add a cup of tea or water">
+        <div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>
+        <img id="mug-img" src="assets/mug-cow.webp" alt="" draggable="false">
+      </button>
+      <button class="cups" id="cups" aria-label="Cups today"></button>
+    </div>
+
+    <div class="wall-below art" id="notes">
+      <div class="wall-fill" aria-hidden="true"><span class="rail"></span><span class="floor"></span><span class="rug"></span></div>
+      <svg class="svg-defs" aria-hidden="true" focusable="false"><filter id="rug-weave" x="-5%" y="-10%" width="110%" height="120%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="2" seed="7" result="n"/>
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+        <feGaussianBlur stdDeviation="0.45"/>
+      </filter></svg>
+      <div class="peek" id="peek" aria-hidden="true" hidden></div>
+      <section class="paper mood-note" id="mood-card" tabindex="-1" aria-labelledby="mood-card-title" hidden>
+        <button class="note-x" id="mood-x" aria-label="Close">×</button>
+        <h2 class="note-title" id="mood-card-title"></h2>
+        <div class="moods" id="mood-options"></div>
+        <button class="chip ghost clear" id="mood-skip" hidden>Skip</button>
+        <button class="chip ghost clear" id="mood-clear" hidden>Clear</button>
+      </section>
+
+      <section class="paper comfort" id="comfort-card" tabindex="-1" hidden>
+        <p class="comfort-line" id="comfort-line"></p>
+        <div class="row">
+          <button class="chip" id="breathe-btn">Breathe</button>
+          <button class="chip ghost" id="hide-comfort-btn">Hide</button>
+        </div>
+      </section>
+
+      <section class="paper plant-note" id="plant-card" tabindex="-1" aria-label="Your plant" hidden>
+        <button class="note-x" id="plant-x" aria-label="Close">×</button>
+        <p class="plant-status" id="plant-status"></p>
+        <p class="steps" id="plant-steps" hidden></p>
+        <div class="row" id="plant-btns">
+          <button class="chip" id="snooze-btn" hidden>Still damp</button>
+          <button class="chip" id="water-btn">Watered</button>
+        </div>
+<div class="more" id="plant-more" hidden>
+          <div class="more-row">
+            <span class="last-drink" id="plant-last" hidden></span>
+            <!-- the date is plain text on the note; tapping it opens the phone's own date picker (no empty field) -->
+            <label class="next-check" id="next-check" hidden><span class="nc-words">Check soil</span> <span class="nc-date" id="next-check-date"></span><input type="date" id="soil-date" min="2000-01-01" max="2200-12-31"></label>
+            <button class="tips-btn" id="tips-btn" aria-expanded="false" aria-controls="plant-tips">Tips</button>
+          </div>
+          <div class="tips" id="plant-tips" hidden></div>
+        </div>
+      </section>
+
+      <section class="paper cup-note" id="tea-card" tabindex="-1" aria-label="Tea and water" hidden>
+        <button class="note-x" id="cups-x" aria-label="Close">×</button>
+        <p class="count" role="status"><span id="cup-count">0</span> <span class="of">of <span id="cup-goal">8</span> cups</span></p>
+        <div class="row">
+          <button class="chip ghost minus" id="cup-minus" aria-label="Take back one cup">−</button>
+          <button class="chip main" id="cup-plus">+ Cup</button>
+        </div>
+      </section>
+
+      <section class="paper mug-note" id="mug-card" tabindex="-1" aria-label="Choose your mug" hidden>
+        <button class="note-x" id="mug-x" aria-label="Close">×</button>
+        <div class="mug-grid" id="mug-options" role="group" aria-label="Mugs"></div>
+      </section>
+
+      <!-- press and hold a pot or the familiar for these (pictures only, like the mug card) -->
+      <section class="paper mug-note pick-note" id="pot-card" tabindex="-1" aria-label="Choose a pot" hidden>
+        <button class="note-x" id="pot-x" aria-label="Close">×</button>
+        <p class="pick-title" id="pot-title" aria-hidden="true" hidden></p>
+        <div class="pick-grid pot-grid" id="pot-options" role="group" aria-label="Pots"></div>
+      </section>
+
+      <section class="paper mug-note pick-note" id="familiar-card" tabindex="-1" aria-label="Choose your familiar" hidden>
+        <button class="note-x" id="familiar-x" aria-label="Close">×</button>
+        <div class="pick-grid fam-grid" id="familiar-options" role="group" aria-label="Familiars"></div>
+      </section>
+
+      <!-- one small note, once: after the setup, or on a phone that already had entries -->
+      <section class="paper news-note" id="news-card" tabindex="-1" aria-label="New things" hidden>
+        <p class="news-line">New things here. Take the tour?</p>
+        <div class="row">
+          <button class="chip ghost" id="news-later">Not now</button>
+          <button class="chip main" id="news-tour">Tour</button>
+        </div>
+      </section>
+
+      <section class="paper tip" id="safari-tip" tabindex="-1" hidden>
+        <p>Share → <em>Add to Home Screen</em>. Safari and the app keep separate data.</p>
+        <button class="chip ghost" id="dismiss-tip">Got it</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- Breathing -->
+  <div class="sheet-back breathe-back" id="breathe-sheet" hidden>
+    <div class="breathe" id="breathe-dialog" role="dialog" aria-modal="true" aria-label="Breathing">
+      <div class="circle" id="breathe-circle"></div>
+      <p id="breathe-word" role="status">Breathe in</p>
+      <button class="btn soft" id="breathe-done">Done</button>
+    </div>
+  </div>
+
+  <!-- Settings + backup -->
+  <div class="sheet-back" id="settings-sheet" hidden>
+    <div class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+      <div class="card-head">
+        <h2 id="settings-title">Settings</h2>
+        <button class="btn soft small" id="settings-close">Done</button>
+      </div>
+
+      <label class="setting"><span>Mood check-ins</span><input type="checkbox" id="opt-mood" role="switch"></label>
+      <label class="setting"><span>Cups of water or tea</span><input type="checkbox" id="opt-water" role="switch"></label>
+      <div class="setting" id="goal-row">
+        <span>Cups goal</span>
+        <div class="stepper">
+          <button class="btn ghost small" data-step="cupGoal" data-d="-1" aria-label="Fewer cups">−</button>
+          <output id="goal-out">8</output>
+          <button class="btn ghost small" data-step="cupGoal" data-d="1" aria-label="More cups">+</button>
+        </div>
+      </div>
+      <div class="setting" id="mug-row"><span>Mug</span><button class="btn soft small" data-change="mug" aria-label="Change your mug">Change</button></div>
+      <div class="setting"><span>Familiar: <b id="familiar-now"></b></span><button class="btn soft small" data-change="familiar" aria-label="Change your familiar or its name">Change</button></div>
+      <div class="setting" id="tape-row"><span id="tape-label">Note tape</span><div class="tape-picks" id="tape-picks" role="radiogroup" aria-labelledby="tape-label"></div></div>
+      <!-- the plants are optional; what's noted about a hidden one is kept -->
+      <label class="setting"><span>I don't have any plants</span><input type="checkbox" id="opt-noplant" role="switch"></label>
+      <p class="note" id="plant-kept" hidden></p>
+      <div class="plant-settings" id="plant-settings">
+      <label class="setting"><span>Plant's name</span><input type="text" id="plant-name" class="name-input" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
+      <div class="setting"><span>Kind, pot and spot</span><button class="btn soft small" data-change="first" aria-label="First plant: change the kind, pot or spot">Change</button></div>
+      <div class="setting">
+        <span data-months="soilDaysWinter">Soil check, Nov–Mar (days)</span>
+        <div class="stepper">
+          <button class="btn ghost small" data-step="soilDaysWinter" data-d="-1" aria-label="Fewer days in winter">−</button>
+          <output id="soil-winter-out">4</output>
+          <button class="btn ghost small" data-step="soilDaysWinter" data-d="1" aria-label="More days in winter">+</button>
+        </div>
+      </div>
+      <div class="setting">
+        <span data-months="soilDaysSummer">Soil check, Apr–Oct (days)</span>
+        <div class="stepper">
+          <button class="btn ghost small" data-step="soilDaysSummer" data-d="-1" aria-label="Fewer days in summer">−</button>
+          <output id="soil-summer-out">3</output>
+          <button class="btn ghost small" data-step="soilDaysSummer" data-d="1" aria-label="More days in summer">+</button>
+        </div>
+      </div>
+      <p class="note">Starting guesses; drier in winter.</p>
+      </div>
+      <label class="setting" id="plant2-row"><span>Second plant</span><input type="checkbox" id="opt-plant2" role="switch"></label>
+      <div class="plant-settings" id="plant2-settings">
+      <label class="setting"><span>Second plant's name</span><input type="text" id="plant2-name" class="name-input" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
+      <div class="setting"><span>Kind, pot and spot</span><button class="btn soft small" data-change="second" aria-label="Second plant: change the kind, pot or spot">Change</button></div>
+      <div class="setting">
+        <span data-months="soilDaysWinter">Soil check, Nov–Mar (days)</span>
+        <div class="stepper">
+          <button class="btn ghost small" data-step2="soilDaysWinter" data-d="-1" aria-label="Second plant: fewer days in winter">−</button>
+          <output id="soil2-winter-out">7</output>
+          <button class="btn ghost small" data-step2="soilDaysWinter" data-d="1" aria-label="Second plant: more days in winter">+</button>
+        </div>
+      </div>
+      <div class="setting">
+        <span data-months="soilDaysSummer">Soil check, Apr–Oct (days)</span>
+        <div class="stepper">
+          <button class="btn ghost small" data-step2="soilDaysSummer" data-d="-1" aria-label="Second plant: fewer days in summer">−</button>
+          <output id="soil2-summer-out">4</output>
+          <button class="btn ghost small" data-step2="soilDaysSummer" data-d="1" aria-label="Second plant: more days in summer">+</button>
+        </div>
+      </div>
+      </div>
+      <label class="setting" id="plant3-row"><span>Third plant</span><input type="checkbox" id="opt-plant3" role="switch"></label>
+      <div class="plant-settings" id="plant3-settings">
+      <label class="setting"><span>Third plant's name</span><input type="text" id="plant3-name" class="name-input" maxlength="24" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done"></label>
+      <div class="setting"><span>Kind, pot and spot</span><button class="btn soft small" data-change="third" aria-label="Third plant: change the kind, pot or spot">Change</button></div>
+      <div class="setting">
+        <span data-months="soilDaysWinter">Soil check, Nov–Mar (days)</span>
+        <div class="stepper">
+          <button class="btn ghost small" data-step3="soilDaysWinter" data-d="-1" aria-label="Third plant: fewer days in winter">−</button>
+          <output id="soil3-winter-out">5</output>
+          <button class="btn ghost small" data-step3="soilDaysWinter" data-d="1" aria-label="Third plant: more days in winter">+</button>
+        </div>
+      </div>
+      <div class="setting">
+        <span data-months="soilDaysSummer">Soil check, Apr–Oct (days)</span>
+        <div class="stepper">
+          <button class="btn ghost small" data-step3="soilDaysSummer" data-d="-1" aria-label="Third plant: fewer days in summer">−</button>
+          <output id="soil3-summer-out">3</output>
+          <button class="btn ghost small" data-step3="soilDaysSummer" data-d="1" aria-label="Third plant: more days in summer">+</button>
+        </div>
+      </div>
+      </div>
+      <label class="setting" id="comfort-row"><span>Comfort notes</span><input type="checkbox" id="opt-comfort" role="switch"></label>
+      <label class="setting"><span>Calm motion</span><input type="checkbox" id="opt-motion" role="switch"></label>
+      <label class="setting"><span>Sounds</span><input type="checkbox" id="opt-purr" role="switch"></label>
+      <label class="setting" id="labels-row"><span>Show labels</span><input type="checkbox" id="opt-labels" role="switch"></label>
+      <div class="setting"><span>Quick tour</span><button class="btn soft small" id="tour-btn">Take the tour</button></div>
+
+      <h3>Window weather</h3>
+      <p class="note">Only the city you type (and its spot on the map) goes to Open-Meteo, a free weather service.</p>
+      <div class="city-now" id="city-now" hidden>
+        <p><span class="city-name" id="city-name"></span> <span class="note" id="weather-when"></span></p>
+        <div class="row">
+          <button class="btn soft small" id="city-change">Change city</button>
+          <button class="btn ghost small" id="city-off">Turn off</button>
+        </div>
+      </div>
+      <div class="city-find" id="city-find">
+        <div class="city-row">
+          <input type="text" id="city-input" placeholder="Your city" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="search" maxlength="80" aria-label="Your city">
+          <button class="btn soft small" id="city-search">Find</button>
+        </div>
+        <p class="note" id="city-msg" hidden></p>
+        <div class="city-results" id="city-results" role="group" aria-label="Places"></div>
+      </div>
+      <p class="fine left">Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo.com</a> · places from <a href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer">GeoNames</a></p>
+
+      <h3>Backup</h3>
+      <p class="note">Data stays on this phone. A backup saved in iCloud Drive or another cloud folder syncs there.</p>
+      <p class="note" id="backup-when"></p>
+      <div class="stack">
+        <button class="btn main" id="export-btn">Save backup file</button>
+        <button class="btn soft" id="copy-btn">Copy as text</button>
+        <button class="btn soft" id="import-btn">Restore from file</button>
+        <input type="file" id="import-file" accept="application/json,.json,text/plain" hidden>
+        <details>
+          <summary>Restore from text</summary>
+          <textarea id="paste-box" rows="4" placeholder="Paste backup text here" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+          <button class="btn soft" id="paste-btn">Check</button>
+        </details>
+      </div>
+      <div class="confirm" id="import-confirm" hidden>
+        <p id="import-summary"></p>
+        <div class="row">
+          <button class="btn ghost" id="import-cancel">Keep mine</button>
+          <button class="btn main" id="import-ok">Replace</button>
+        </div>
+      </div>
+      <div class="note" id="safety-note" hidden>
+        <p>Safety copies from before an erase or restore, newest first:</p>
+        <ul class="safety-list" id="safety-list"></ul>
+      </div>
+      <p class="note" id="rescue-note" hidden></p>
+
+      <h3>Storage</h3>
+      <p class="note" id="storage-note"></p>
+
+      <button class="btn soft" id="undo-last-btn" hidden>Undo last change</button>
+
+      <h3>Start fresh</h3>
+      <p class="note">Erases cups, check-ins, plant dates and settings here. A safety copy stays in Settings until you delete it.</p>
+      <button class="btn ghost" id="erase-btn">Erase everything…</button>
+      <div class="confirm" id="erase-confirm" hidden>
+        <p>Erase everything on this phone?</p>
+        <div class="row">
+          <button class="btn soft" id="erase-cancel">Keep</button>
+          <button class="btn danger" id="erase-ok">Erase</button>
+        </div>
+      </div>
+
+      <p class="fine">Windowsill v1.11 · no account, no tracking.</p>
+    </div>
+  </div>
+
+  <!-- Trends: a gentle look back (read-only; no scores, no streaks) -->
+  <div class="sheet-back" id="trends-sheet" hidden>
+    <div class="sheet tall" role="dialog" aria-modal="true" aria-labelledby="trends-title">
+      <div class="card-head">
+        <h2 id="trends-title">Trends</h2>
+        <button class="btn soft small" id="trends-close">Done</button>
+      </div>
+      <div class="trends" id="trends-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text"></span>
+    <button id="toast-undo" class="toast-undo">Undo</button>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
